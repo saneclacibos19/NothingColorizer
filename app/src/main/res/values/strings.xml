@@ -1,3 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="module_description">Theme-colored foregrounds for Nothing icons and widgets. Nothing Launcher only; backgrounds stay unchanged.</string>
+    <string name="app_name">Nothing Colorizer</string>
+
+    <string name="module_description">Repaints Nothing OS foregrounds with your Iconify accent: status bar, battery, quick settings, widgets, notification dots.</string>
+
+    <!-- Status line -->
+    <string name="status_connected">"Module connected. "</string>
+    <string name="status_disconnected">"Module unavailable. "</string>
+    <string name="status_busy">Working…</string>
+    <string name="status_choose">Pick the elements to repaint.</string>
+    <string name="error_prefix">Error: %1$s</string>
+    <string name="error_no_connection">No connection to Vector. Enable the module and reopen the app.</string>
+
+    <!-- Elements screen -->
+    <string name="title_elements">Elements</string>
+    <string name="save_apply">Save and apply</string>
+    <string name="hint_iconify">The accent lives in Iconify. Here you can recolour single elements or leave them stock.</string>
+    <string name="master_switch">Repaint elements</string>
+    <string name="section_global">Global colour</string>
+    <string name="row_global">All elements at once</string>
+    <string name="hint_global">One colour and saturation for every element that has no colour of its own.</string>
+    <string name="section_lockscreen">Lockscreen</string>
+    <string name="section_home">Home screen</string>
+    <string name="section_shade">Notification shade</string>
+    <string name="section_widgets">Widgets</string>
+
+    <string name="mode_accent">Iconify / system accent</string>
+    <string name="mode_stock">Leave stock</string>
+    <string name="mode_custom">Own colour · %1$s</string>
+
+    <string name="choice_own">Own colour</string>
+    <string name="choice_dots">Dot scale</string>
+    <string name="wait_operation">Wait for the current operation to finish</string>
+    <string name="error_preset_damaged">The old preset is damaged</string>
+    <string name="error_local_save">Local settings were not saved</string>
+    <string name="error_vector_save">Vector did not confirm the save</string>
+    <string name="error_apply_unconfirmed">Settings saved, but the apply request was not confirmed</string>
+
+    <!-- Dialogs -->
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="save">Save</string>
+    <string name="proceed">Continue</string>
+    <string name="reset">Reset</string>
+    <string name="understood">Got it</string>
+    <string name="to_draft">To draft</string>
+
+    <!-- Settings sheet -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_save_preset">Save element preset</string>
+    <string name="settings_load_preset">Load element preset</string>
+    <string name="settings_export">Export settings</string>
+    <string name="settings_import">Import settings</string>
+    <string name="settings_export_collection">Export collection</string>
+    <string name="settings_import_collection">Import collection</string>
+    <string name="settings_reset">Reset element settings</string>
+    <string name="settings_reset_confirm">Restore the Iconify accent for every element and reset the dot scale?</string>
+    <string name="draft_reset">Draft reset. Press “Save and apply”.</string>
+
+    <string name="preset_name_hint">Preset name</string>
+    <string name="preset_name_required">Enter a preset name</string>
+    <string name="preset_saved">Preset saved: %1$s</string>
+    <string name="preset_none">No saved presets yet.</string>
+    <string name="preset_pick">Pick a preset to load into the draft.</string>
+    <string name="draft_updated">Draft updated. Press “Save and apply”.</string>
+
+    <string name="export_done">Backup exported.</string>
+    <string name="file_unavailable">The file is not accessible</string>
+    <string name="file_too_large">The file is too large</string>
+    <string name="import_settings_done">Settings loaded into the draft; nothing was applied.</string>
+    <string name="import_collection_confirm">Add these variants to the collection and keep the existing ones?</string>
+    <string name="collection_imported">Collection imported; nothing was applied.</string>
+    <string name="collection_confirm_pending">Confirm the collection import.</string>
+
+    <string name="saved_no_changes">Settings saved. Nothing new to apply.</string>
+    <string name="saved_target">Settings saved. %1$s will update automatically.</string>
+    <string name="target_launcher">Launcher</string>
+    <string name="target_systemui">System UI</string>
+    <string name="target_both">Launcher and system UI</string>
+
+    <!-- Screen time dots -->
+    <string name="points_title">Screen time widget dots</string>
+    <string name="points_note">Applies to the screen time widget scale only. Active dots show usage, inactive dots show what is left.</string>
+    <string name="points_brightness">Active dots brightness</string>
+    <string name="points_visibility">Inactive dots emphasis</string>
+    <string name="points_applied">Press “Save and apply” to refresh the widgets.</string>
+    <string name="points_reset_done">Dots reset in the draft. Press “Save and apply”.</string>
+
+    <!-- Colour editor -->
+    <string name="editor_title">Choose a colour</string>
+    <string name="editor_hint">Changes stay in the draft until you apply them.</string>
+    <string name="editor_hue">Hue</string>
+    <string name="editor_saturation">Saturation</string>
+    <string name="editor_value">Brightness</string>
+    <string name="editor_decrease">%1$s: decrease by one</string>
+    <string name="editor_increase">%1$s: increase by one</string>
+    <string name="editor_sample">Colour sample %1$s</string>
+    <string name="editor_hex_invalid">Enter a colour as #RRGGBB</string>
+
+    <!-- Groups -->
+    <string name="group_icons">App icons</string>
+    <string name="group_folders">Folder dot covers</string>
+    <string name="group_emoji">Emoji covers</string>
+    <string name="group_widgets">Widgets: text and graphics</string>
+    <string name="group_qs">Active tiles</string>
+    <string name="group_header">Shade header</string>
+    <string name="group_status">Status bar icons</string>
+    <string name="group_battery">Battery</string>
+    <string name="group_brightness">Brightness slider</string>
+    <string name="group_volume">Volume panel</string>
+    <string name="group_navigation">Gesture bar</string>
+    <string name="group_lock_clock">Clock</string>
+    <string name="group_lock_date">Date</string>
+    <string name="group_lock_fingerprint">Fingerprint messages</string>
+    <string name="group_lock_alarm">Alarm</string>
+    <string name="group_lock_charging">Charging label</string>
+    <string name="group_notification_dot">Notification dots</string>
+    <string name="group_lock_unlock">Unlock hint</string>
+    <string name="group_lock_padlock">Padlock</string>
+    <string name="group_lock_ring">Fingerprint ring · lock and AOD</string>
+    <string name="group_lock_scanning">Fingerprint tap dots</string>
+
+    <!-- Widget kinds -->
+    <string name="widget_widget_clocks">Clocks</string>
+    <string name="widget_widget_weather">Weather</string>
+    <string name="widget_widget_photo">Photos</string>
+    <string name="widget_widget_calendar">Calendar</string>
+    <string name="widget_widget_fitness">Steps and activity</string>
+    <string name="widget_widget_battery">Device battery</string>
+    <string name="widget_widget_music">Music</string>
+    <string name="widget_widget_news">News</string>
+    <string name="widget_widget_compass">Compass</string>
+    <string name="widget_widget_recorder">Recorder</string>
+    <string name="widget_widget_screentime">Screen time</string>
+    <string name="widget_widget_other">Other supported widgets</string>
 </resources>

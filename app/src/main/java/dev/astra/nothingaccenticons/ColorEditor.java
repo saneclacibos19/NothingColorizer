@@ -48,11 +48,12 @@ public final class ColorEditor extends DialogFragment {
         var context = getActivity();
         LinearLayout panel = new LinearLayout(context); panel.setOrientation(LinearLayout.VERTICAL);
         int padding = UiKit.dp(context, 20); panel.setPadding(padding, 0, padding, padding);
-        panel.addView(UiKit.label(context, "Изменения останутся в черновике до явного применения.", false));
+        panel.addView(UiKit.label(context, context.getString(R.string.editor_hint), false));
         sample = new View(context); sample.setId(R.id.color_sample);
         sample.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         panel.addView(sample, new LinearLayout.LayoutParams(-1, UiKit.dp(context, 64)));
-        String[] names = {"Оттенок", "Насыщенность", "Яркость"};
+        String[] names = {context.getString(R.string.editor_hue), context.getString(R.string.editor_saturation),
+                context.getString(R.string.editor_value)};
         int[] ids = {R.id.color_hue, R.id.color_saturation, R.id.color_value};
         for (int index = 0; index < 3; index++) {
             final int component = index;
@@ -63,7 +64,8 @@ public final class ColorEditor extends DialogFragment {
             row.addView(captions[index], new LinearLayout.LayoutParams(0, -2, 1));
             for (int delta : new int[]{-1, 1}) {
                 Button step = UiKit.button(context, delta < 0 ? "−" : "+", false);
-                step.setContentDescription(names[index] + (delta < 0 ? ": уменьшить на один" : ": увеличить на один"));
+                step.setContentDescription(context.getString(
+                        delta < 0 ? R.string.editor_decrease : R.string.editor_increase, names[index]));
                 step.setMinWidth(0); step.setPadding(0, 0, 0, 0);
                 step.setOnClickListener(view -> sliders[component].setProgress(sliders[component].getProgress() + delta));
                 LinearLayout.LayoutParams stepLayout = new LinearLayout.LayoutParams(UiKit.dp(context, 48), UiKit.dp(context, 48));
@@ -118,9 +120,9 @@ public final class ColorEditor extends DialogFragment {
             hex.setText(saved.getString("hex", ""));
         }
         ScrollView scroll = new ScrollView(context); scroll.addView(panel);
-        return new AlertDialog.Builder(context).setTitle("Выбрать цвет").setView(scroll)
-                .setNegativeButton("Отмена", null)
-                .setPositiveButton("В черновик", (dialog, which) -> {
+        return new AlertDialog.Builder(context).setTitle(R.string.editor_title).setView(scroll)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.to_draft, (dialog, which) -> {
                     if (valid && getActivity() instanceof MainActivity activity) {
                         activity.setDraftColor(getArguments().getString("key"), selected);
                     }
@@ -132,12 +134,13 @@ public final class ColorEditor extends DialogFragment {
         try {
             String value = String.format(Locale.ROOT, "#%06x", selected & 0xffffff);
             sample.setBackground(UiKit.shape(getActivity(), selected, 16));
-            sample.setContentDescription("Образец цвета " + value);
+            sample.setContentDescription(getString(R.string.editor_sample, value));
             tracks[0].setColors(new int[]{Color.RED, Color.YELLOW, Color.GREEN, Color.CYAN, Color.BLUE, Color.MAGENTA, Color.RED});
             tracks[1].setColors(new int[]{Color.HSVToColor(new float[]{hsv[0], 0, hsv[2]}),
                     Color.HSVToColor(new float[]{hsv[0], 1, hsv[2]})});
             tracks[2].setColors(new int[]{Color.BLACK, Color.HSVToColor(new float[]{hsv[0], hsv[1], 1})});
-            String[] names = {"Оттенок", "Насыщенность", "Яркость"};
+            String[] names = {getString(R.string.editor_hue), getString(R.string.editor_saturation),
+                    getString(R.string.editor_value)};
             for (int i = 0; i < 3; i++) {
                 int progress = Math.min(sliders[i].getMax(), Math.round(i == 0 ? hsv[i] : hsv[i] * 100));
                 sliders[i].setProgress(progress);
@@ -149,7 +152,7 @@ public final class ColorEditor extends DialogFragment {
     }
 
     private void validation() {
-        hex.setError(valid ? null : "Введите цвет в формате #RRGGBB");
+        hex.setError(valid ? null : getString(R.string.editor_hex_invalid));
         if (getDialog() instanceof AlertDialog dialog && dialog.getButton(AlertDialog.BUTTON_POSITIVE) != null) {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(valid);
         }

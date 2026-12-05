@@ -19,10 +19,11 @@ public final class SettingsApp extends Application {
             new LinkedBlockingQueue<>());
     final AtomicBoolean busy = new AtomicBoolean();
     Runnable listener;
-    String result = "Выберите элементы для окраски.";
+    String result;
 
     @Override public void onCreate() {
         super.onCreate();
+        result = getString(R.string.status_choose);
         XposedServiceHelper.registerListener(new XposedServiceHelper.OnServiceListener() {
             @Override public void onServiceBind(XposedService connected) {
                 service = connected;
@@ -42,7 +43,7 @@ public final class SettingsApp extends Application {
     SharedPreferences commands() { return preferences("apply_commands"); }
     private SharedPreferences preferences(String group) {
         XposedService current = service;
-        if (current == null) throw new IllegalStateException("Нет связи с Vector. Включите модуль и откройте приложение заново.");
+        if (current == null) throw new IllegalStateException(getString(R.string.error_no_connection));
         return current.getRemotePreferences(group);
     }
 
@@ -52,7 +53,7 @@ public final class SettingsApp extends Application {
         worker.execute(() -> {
             String message;
             try { message = action.call(); }
-            catch (Exception error) { message = "Ошибка: " + error.getMessage(); }
+            catch (Exception error) { message = getString(R.string.error_prefix, String.valueOf(error.getMessage())); }
             String finished = message;
             main.post(() -> {
                 result = finished;

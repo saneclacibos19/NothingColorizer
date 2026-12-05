@@ -9,9 +9,13 @@
 [![Vector](https://img.shields.io/badge/Vector%20%2F%20LSPosed-module-8b5cf6?style=for-the-badge)](#requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f0c674?style=for-the-badge)](LICENSE)
 
-<img src="docs/img/panel.png" width="24%" alt="The Elements screen with the global colour panel" /> <img src="docs/img/shade.png" width="24%" alt="Quick settings panel tinted with a warm accent" /> <img src="docs/img/home.png" width="24%" alt="Home screen widgets tinted with the same accent" /> <img src="docs/img/volume.png" width="12%" alt="Volume panel tinted with the same accent" />
+<img src="docs/img/app.png" width="24%" alt="Nothing Colorizer Elements screen in English with the Global colour panel" /> <img src="docs/img/shade.png" width="24%" alt="Quick settings tinted with the accent" /> <img src="docs/img/volume.png" width="13%" alt="Volume panel tinted with the accent" />
 
-*The Elements screen with **All elements at once**, then quick settings, home-screen widgets and the volume panel — one accent everywhere.*
+*The Elements screen — one accent for every element — then the shade and the volume panel.*
+
+<img src="docs/img/home.png" width="30%" alt="App drawer with folder dot covers tinted by the accent and a custom notification dot" /> <img src="docs/img/lockscreen.jpg" width="30%" alt="Lockscreen clock, date and status bar tinted with the accent" />
+
+*Folder covers and notification dots on the home screen, then the lockscreen.*
 
 </div>
 
@@ -56,6 +60,7 @@ alone.
 | Framework | [Vector](https://github.com/JingMatrix/Vector) (libxposed) or LSPosed, module enabled |
 | Scope | `com.android.systemui` **and** `com.nothing.launcher` |
 | Colour source | [Iconify](https://github.com/F-i-x/Iconify) in BASIC mode, or any system palette (Monet / ColorBlendr) |
+| Language | Follows the system language: English and Russian are both translated (per-app language is supported too) |
 | Build | JDK 17, Android SDK 36, Gradle 8.14 |
 
 ## Installation

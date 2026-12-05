@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nothing Colorizer</string>
+
+    <string name="module_description">Красит передний план Nothing OS в акцент Iconify: статус-бар, батарею, шторку, виджеты, точки уведомлений.</string>
+
+    <!-- Статус -->
+    <string name="status_connected">"Модуль подключён. "</string>
+    <string name="status_disconnected">"Модуль недоступен. "</string>
+    <string name="status_busy">Выполняется операция…</string>
+    <string name="status_choose">Выберите элементы для окраски.</string>
+    <string name="error_prefix">Ошибка: %1$s</string>
+    <string name="error_no_connection">Нет связи с Vector. Включите модуль и откройте приложение заново.</string>
+
+    <!-- Экран «Элементы» -->
+    <string name="title_elements">Элементы</string>
+    <string name="save_apply">Сохранить и применить</string>
+    <string name="hint_iconify">Акцент задаётся в Iconify. Здесь можно изменить цвет отдельных элементов или оставить их штатными.</string>
+    <string name="master_switch">Окрашивать элементы</string>
+    <string name="section_global">Общая окраска</string>
+    <string name="row_global">Все элементы сразу</string>
+    <string name="hint_global">Один цвет и насыщенность для всех элементов, у которых не выбран свой.</string>
+    <string name="section_lockscreen">Экран блокировки</string>
+    <string name="section_home">Рабочий стол</string>
+    <string name="section_shade">Шторка уведомлений</string>
+    <string name="section_widgets">Виджеты</string>
+
+    <string name="mode_accent">Акцент Iconify / системы</string>
+    <string name="mode_stock">Не перекрашивать</string>
+    <string name="mode_custom">Свой цвет · %1$s</string>
+
+    <string name="choice_own">Свой цвет</string>
+    <string name="choice_dots">Яркость точек</string>
+    <string name="wait_operation">Дождитесь завершения текущей операции</string>
+    <string name="error_preset_damaged">Повреждён старый пресет</string>
+    <string name="error_local_save">Локальные настройки не сохранены</string>
+    <string name="error_vector_save">Vector не подтвердил сохранение</string>
+    <string name="error_apply_unconfirmed">Настройки сохранены, но запрос применения не подтверждён</string>
+
+    <!-- Диалоги -->
+    <string name="cancel">Отмена</string>
+    <string name="close">Закрыть</string>
+    <string name="save">Сохранить</string>
+    <string name="proceed">Продолжить</string>
+    <string name="reset">Сбросить</string>
+    <string name="understood">Понятно</string>
+    <string name="to_draft">В черновик</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_save_preset">Сохранить пресет элементов</string>
+    <string name="settings_load_preset">Загрузить пресет элементов</string>
+    <string name="settings_export">Экспортировать настройки</string>
+    <string name="settings_import">Импортировать настройки</string>
+    <string name="settings_export_collection">Экспортировать коллекцию</string>
+    <string name="settings_import_collection">Импортировать коллекцию</string>
+    <string name="settings_reset">Сбросить настройки элементов</string>
+    <string name="settings_reset_confirm">Вернуть всем элементам акцент Iconify и сбросить точечную шкалу?</string>
+    <string name="draft_reset">Черновик сброшен. Нажмите «Сохранить и применить».</string>
+
+    <string name="preset_name_hint">Название пресета</string>
+    <string name="preset_name_required">Введите название пресета</string>
+    <string name="preset_saved">Пресет сохранён: %1$s</string>
+    <string name="preset_none">Сохранённых пресетов нет.</string>
+    <string name="preset_pick">Выберите пресет для черновика.</string>
+    <string name="draft_updated">Черновик обновлён. Нажмите «Сохранить и применить».</string>
+
+    <string name="export_done">Резервная копия экспортирована.</string>
+    <string name="file_unavailable">Файл недоступен</string>
+    <string name="file_too_large">Файл слишком большой</string>
+    <string name="import_settings_done">Настройки импортированы в черновик, цвета не изменены.</string>
+    <string name="import_collection_confirm">Добавить варианты в коллекцию, сохранив существующие?</string>
+    <string name="collection_imported">Коллекция импортирована, цвета не изменены.</string>
+    <string name="collection_confirm_pending">Подтвердите импорт коллекции.</string>
+
+    <string name="saved_no_changes">Настройки сохранены. Новых изменений для применения нет.</string>
+    <string name="saved_target">Настройки сохранены. %1$s обновятся автоматически.</string>
+    <string name="target_launcher">Лаунчер</string>
+    <string name="target_systemui">Системный интерфейс</string>
+    <string name="target_both">Лаунчер и системный интерфейс</string>
+
+    <!-- Точки экранного времени -->
+    <string name="points_title">Точки виджета «Экранное время»</string>
+    <string name="points_note">Только шкала виджета «Экранное время». Активные точки показывают использование, неактивные — остаток шкалы. Без виджета или в штатном режиме настройка не действует.</string>
+    <string name="points_brightness">Яркость активных точек</string>
+    <string name="points_visibility">Выделение неактивных точек</string>
+    <string name="points_applied">Нажмите «Сохранить и применить», чтобы обновить виджеты.</string>
+    <string name="points_reset_done">Шкала сброшена в черновике. Нажмите «Сохранить и применить».</string>
+
+    <!-- Редактор цвета -->
+    <string name="editor_title">Выбрать цвет</string>
+    <string name="editor_hint">Изменения останутся в черновике до явного применения.</string>
+    <string name="editor_hue">Оттенок</string>
+    <string name="editor_saturation">Насыщенность</string>
+    <string name="editor_value">Яркость</string>
+    <string name="editor_decrease">%1$s: уменьшить на один</string>
+    <string name="editor_increase">%1$s: увеличить на один</string>
+    <string name="editor_sample">Образец цвета %1$s</string>
+    <string name="editor_hex_invalid">Введите цвет в формате #RRGGBB</string>
+
+    <!-- Группы -->
+    <string name="group_icons">Иконки приложений</string>
+    <string name="group_folders">Точечные обложки папок</string>
+    <string name="group_emoji">Эмодзи-обложки папок</string>
+    <string name="group_widgets">Виджеты: текст и графика</string>
+    <string name="group_qs">Активные плитки шторки</string>
+    <string name="group_header">Заголовок шторки</string>
+    <string name="group_status">Значки статус-бара</string>
+    <string name="group_battery">Батарея</string>
+    <string name="group_brightness">Шкала яркости</string>
+    <string name="group_volume">Панель громкости</string>
+    <string name="group_navigation">Жестовая полоска лаунчера</string>
+    <string name="group_lock_clock">Часы</string>
+    <string name="group_lock_date">Дата</string>
+    <string name="group_lock_fingerprint">Сообщения сканера отпечатка</string>
+    <string name="group_lock_alarm">Будильник</string>
+    <string name="group_lock_charging">Надпись зарядки</string>
+    <string name="group_notification_dot">Точки уведомлений на иконках</string>
+    <string name="group_lock_unlock">Подсказка разблокировки</string>
+    <string name="group_lock_padlock">Замочек блокировки</string>
+    <string name="group_lock_ring">Кольцо отпечатка · блокировка и AOD</string>
+    <string name="group_lock_scanning">Точки при нажатии на отпечаток</string>
+
+    <!-- Виджеты -->
+    <string name="widget_widget_clocks">Часы</string>
+    <string name="widget_widget_weather">Погода</string>
+    <string name="widget_widget_photo">Фото</string>
+    <string name="widget_widget_calendar">Календарь</string>
+    <string name="widget_widget_fitness">Шаги и активность</string>
+    <string name="widget_widget_battery">Заряд устройств</string>
+    <string name="widget_widget_music">Музыка</string>
+    <string name="widget_widget_news">Новости</string>
+    <string name="widget_widget_compass">Компас</string>
+    <string name="widget_widget_recorder">Диктофон</string>
+    <string name="widget_widget_screentime">Экранное время</string>
+    <string name="widget_widget_other">Другие поддерживаемые виджеты</string>
+</resources>

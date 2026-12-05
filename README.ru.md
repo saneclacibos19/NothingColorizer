@@ -9,9 +9,13 @@
 [![Vector](https://img.shields.io/badge/Vector%20%2F%20LSPosed-модуль-8b5cf6?style=for-the-badge)](#требования)
 [![License: MIT](https://img.shields.io/badge/Лицензия-MIT-f0c674?style=for-the-badge)](LICENSE)
 
-<img src="docs/img/panel.png" width="24%" alt="Экран «Элементы» с панелью общей окраски" /> <img src="docs/img/shade.png" width="24%" alt="Шторка, окрашенная тёплым акцентом" /> <img src="docs/img/home.png" width="24%" alt="Виджеты рабочего стола в том же акценте" /> <img src="docs/img/volume.png" width="12%" alt="Панель громкости в том же акценте" />
+<img src="docs/img/app.png" width="24%" alt="Экран «Элементы» Nothing Colorizer на английском с панелью общей окраски" /> <img src="docs/img/shade.png" width="24%" alt="Шторка, окрашенная акцентом" /> <img src="docs/img/volume.png" width="13%" alt="Панель громкости, окрашенная акцентом" />
 
-*Слева направо: экран «Элементы» с панелью **«Все элементы сразу»**, шторка, виджеты рабочего стола, панель громкости — всё в одном акценте.*
+*Экран «Элементы» — один акцент для всего, — затем шторка и панель громкости.*
+
+<img src="docs/img/home.png" width="30%" alt="Меню приложений: точечные обложки папок в акценте и своя точка уведомлений" /> <img src="docs/img/lockscreen.jpg" width="30%" alt="Часы, дата и статус-бар на блокировке в акценте" />
+
+*Обложки папок и точки уведомлений на домашнем экране, затем экран блокировки.*
 
 </div>
 
@@ -56,6 +60,7 @@ Bluetooth. **Nothing Colorizer** цепляется за эти поверхно
 | Фреймворк | [Vector](https://github.com/JingMatrix/Vector) (libxposed) или LSPosed, модуль включён |
 | Область | `com.android.systemui` **и** `com.nothing.launcher` |
 | Источник цвета | [Iconify](https://github.com/F-i-x/Iconify) в режиме BASIC или любая системная палитра (Monet / ColorBlendr) |
+| Язык | Следует системному: английский и русский переведены (можно задать язык и отдельно для приложения) |
 | Сборка | JDK 17, Android SDK 36, Gradle 8.14 |
 
 ## Установка
