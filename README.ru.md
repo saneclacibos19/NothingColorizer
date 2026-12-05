@@ -9,9 +9,9 @@
 [![Vector](https://img.shields.io/badge/Vector%20%2F%20LSPosed-модуль-8b5cf6?style=for-the-badge)](#требования)
 [![License: MIT](https://img.shields.io/badge/Лицензия-MIT-f0c674?style=for-the-badge)](LICENSE)
 
-<img src="docs/img/shade.png" width="32%" alt="Шторка, окрашенная тёплым акцентом" /> <img src="docs/img/home.png" width="32%" alt="Виджеты рабочего стола в том же акценте" /> <img src="docs/img/volume.png" width="16%" alt="Панель громкости в том же акценте" />
+<img src="docs/img/panel.png" width="24%" alt="Экран «Элементы» с панелью общей окраски" /> <img src="docs/img/shade.png" width="24%" alt="Шторка, окрашенная тёплым акцентом" /> <img src="docs/img/home.png" width="24%" alt="Виджеты рабочего стола в том же акценте" /> <img src="docs/img/volume.png" width="12%" alt="Панель громкости в том же акценте" />
 
-*Слева направо: шторка, виджеты рабочего стола, панель громкости — всё в одном акценте.*
+*Слева направо: экран «Элементы» с панелью **«Все элементы сразу»**, шторка, виджеты рабочего стола, панель громкости — всё в одном акценте.*
 
 </div>
 

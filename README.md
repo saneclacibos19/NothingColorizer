@@ -9,9 +9,9 @@
 [![Vector](https://img.shields.io/badge/Vector%20%2F%20LSPosed-module-8b5cf6?style=for-the-badge)](#requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f0c674?style=for-the-badge)](LICENSE)
 
-<img src="docs/img/shade.png" width="32%" alt="Quick settings panel tinted with a warm accent" /> <img src="docs/img/home.png" width="32%" alt="Home screen widgets tinted with the same accent" /> <img src="docs/img/volume.png" width="16%" alt="Volume panel tinted with the same accent" />
+<img src="docs/img/panel.png" width="24%" alt="The Elements screen with the global colour panel" /> <img src="docs/img/shade.png" width="24%" alt="Quick settings panel tinted with a warm accent" /> <img src="docs/img/home.png" width="24%" alt="Home screen widgets tinted with the same accent" /> <img src="docs/img/volume.png" width="12%" alt="Volume panel tinted with the same accent" />
 
-*Left to right: quick settings, home-screen widgets, volume panel — all following one accent.*
+*The Elements screen with **All elements at once**, then quick settings, home-screen widgets and the volume panel — one accent everywhere.*
 
 </div>
 
