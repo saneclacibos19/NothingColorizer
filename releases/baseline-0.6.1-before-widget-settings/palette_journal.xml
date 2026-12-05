@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="before">{&quot;_applied_timestamp&quot;:1794095194973,&quot;android.theme.customization.system_palette&quot;:&quot;1DB159&quot;,&quot;android.theme.customization.accent_color&quot;:&quot;1DB159&quot;,&quot;android.theme.customization.color_source&quot;:&quot;preset&quot;,&quot;android.theme.customization.color_index&quot;:&quot;5&quot;,&quot;android.theme.customization.theme_style&quot;:&quot;TONAL_SPOT&quot;}</string>
+    <string name="after">{&quot;_applied_timestamp&quot;:1794570473756,&quot;android.theme.customization.system_palette&quot;:&quot;aa82d8&quot;,&quot;android.theme.customization.accent_color&quot;:&quot;aa82d8&quot;,&quot;android.theme.customization.color_source&quot;:&quot;preset&quot;,&quot;android.theme.customization.color_index&quot;:&quot;5&quot;,&quot;android.theme.customization.theme_style&quot;:&quot;TONAL_SPOT&quot;,&quot;_nothing_accent_managed&quot;:true}</string>
+</map>

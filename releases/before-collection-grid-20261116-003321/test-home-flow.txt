@@ -1,0 +1,3 @@
+INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+INSTRUMENTATION_RESULT: collection_ui=Four-column grid/leading plus, native source-sector pixels, drawable alpha, deletion intent and accessible exit passed; no user data writes
+INSTRUMENTATION_CODE: -1

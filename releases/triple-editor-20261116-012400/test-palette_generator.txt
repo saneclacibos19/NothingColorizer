@@ -1,0 +1,3 @@
+INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+INSTRUMENTATION_RESULT: palette_generator=Firmware generator: all 42 light/dark roles match the applied TONAL_SPOT palette for #bd4e55; deterministic/cached, triple replaces only secondary/tertiary, other styles complete, unsupported style refused; first=43ms cached=0ms; read-only
+INSTRUMENTATION_CODE: -1

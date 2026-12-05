@@ -1,0 +1,82 @@
+Three independent SYSTEM accents: device capability experiment, 2026-11-15.
+Nothing A001, current firmware, TONAL_SPOT, active owner user 0 and managed profile 11.
+Owner explicitly requested identical palette behavior in personal and work profiles.
+No root, permission grants, data clearing, profile stopping, or clock changes performed.
+
+Private rollback/evidence directory (do not publish contents):
+before-three-accent-probe-20261115-000225/
+Contains installed APK, private settings, remote colors, both initial 71-resource
+snapshots, per-accent snapshots, per-accent restored snapshots and final snapshots.
+SHA256SUMS covers initial artifacts; EXPERIMENT-SHA256SUMS covers the complete set.
+
+Implementation under test, DEBUG ONLY:
+PaletteProbe intercepts the native DynamicScheme 10-argument constructor only
+inside ThemeOverlayController.createOverlays. Native ColorScheme constructors
+generate three native palettes using the existing style/contrast, under a recursion
+guard. Only primary/secondary/tertiary palette arguments are replaced before
+ColorScheme constructs its own legacy tonal wrappers from the SAME native model.
+Neutral palettes, error palette, original source HCT and contrast are retained.
+No final-field mutation for the palettes and no bypass of colorSchemeIsApplied.
+Stock controller/applier and existing shared overlay identifiers are used for
+both profiles, as explicitly agreed; this is not an isolated-owner operation.
+
+Request transport: authenticated libxposed remote preferences, palette_probe group.
+No public receiver/shell execution. Owner must remain active. Requests require a
+5-second acceptance deadline, expected previous token, valid seeds, TONAL_SPOT,
+and an existing managed palette. Startup commands ignored, duplicates rejected,
+request budget bounded. A 60-second watchdog clears active overrides and requests
+native regeneration if the caller disappears. External theme JSON change cancels
+substitution rather than overwriting that theme. Request cleared after each test.
+
+Each test changes ONE input to #0077ff; other inputs remain the original #bd4e55.
+Read-only OverlayManager lookup reads 65 tonal resources and 6 primary/secondary/
+tertiary light/dark roles independently for each user. Before/after JSON and night
+mode must match; other measured accents, neutrals and roles must be unchanged.
+
+Accent 1: 13 changed resources in EACH profile (11 tones + primary light/dark).
+  accent1_500: #FFAD6164 -> #FF5E77AC
+  primary_light: #FF8F4A4C -> #FF455E91
+  primary_dark: #FFFFB3B4 -> #FFAEC6FF
+Accent 2: 13 changed resources in EACH profile (11 tones + secondary light/dark).
+  accent2_500: #FF916E6F -> #FF6F778B
+  secondary_light: #FF775656 -> #FF575E71
+  secondary_dark: #FFE6BDBC -> #FFBFC6DC
+Accent 3: 12 changed resources in EACH profile (10 tones + tertiary light/dark).
+  accent3_500: #FF907245 -> #FF8B6D8D
+  tertiary_light: #FF755A2F -> #FF715573
+  tertiary_dark: #FFE5C18D -> #FFDFBCDF
+Very light/end-point tones need not change for every seed.
+
+All 71 resulting colors were IDENTICAL between user 0 and user 11 in each test.
+After EACH test the complete before/after snapshot matched exactly in both users,
+including per-user theme JSON and system night mode. Requests then removed.
+This is actual framework-resource evidence, not preview/model-only output.
+
+Important rollback discovery:
+After installing the saved pre-probe APK and reloading owner SystemUI, the existing
+startup path regenerated a slightly different palette despite unchanged JSON.
+Final rollback was NOT declared successful at that point. The existing secure-
+settings observer was reversibly signalled using a temporary diagnostic nonce;
+the exact original JSON was restored in finally, with concurrent-edit protection.
+This forced the stock/native managed path to regenerate the intended palette.
+Only then did both full snapshots match exactly again. Root cause of the startup
+drift is not proven; persistence/restart behavior remains a production blocker.
+
+Final verified state:
+- Saved pre-probe APK reinstalled, SHA matches; owner SystemUI reloaded.
+- Diagnostic module no longer loaded on phone; release APK also excludes PaletteProbe.
+- Night mode and JSON of BOTH users restored exactly.
+- All 71 resources of BOTH users restored exactly.
+- All private shared_prefs file contents and remote colors unchanged.
+- Existing palette_journal neither replaced nor invoked.
+- Operational SystemUI restart token advanced deliberately, not restored as data.
+
+Validation: 16 host Java suites, 18 Python tests; debug, androidTest and release
+builds, lintDebug passed. Parser tests reject malformed/expired/extra-field requests;
+snapshot regression verifies explicit work-profile reads and same-profile comparison.
+
+Limitations: proof is specific to current firmware and TONAL_SPOT. It does not
+prove CONTENT/FIDELITY or other styles, every fixed/container/error role, visual
+convergence in every app, durable production storage/apply UX, external editor
+coexistence or safe restart persistence. Do not ship the research listener as a
+production controller or claim those untested dimensions are complete.

@@ -1,0 +1,67 @@
+Lockscreen tint implementation, 2026-11-15. Manual visual acceptance pending.
+
+Installed normal debug APK SHA256:
+7672ee006945af43aba39b309c001f63707e3fc7a3e72ce16b9fc0960754035d
+Version remains development 0.8.0/25; this is not a published release.
+Before-install APK/preferences/profile resources saved privately in:
+releases/before-lockscreen-tint-20261115-225631/ (do not publish).
+
+New existing-editor groups:
+lock_clock: current NTypeClockView_16B small/large artwork
+lock_date: exact content://com.android.systemui.keyguard/date row only
+lock_fingerprint: dedicated ntFpDrawable only in normal FINGERPRINT state
+Global/accent/custom HEX/stock/master-off use existing ColorSettings semantics.
+ApplyTargets routes changes and restoring stock to SystemUI, not Launcher.
+Existing generic editor and settings document iterate groups, including these.
+
+Date refresh: showSlice and updateTextColors run natively first. Matching uses
+the URI tag, never user text/position. The native getTextColor drives light/dark
+tone and alpha; our previous tint is not a source. Stateful styles are skipped.
+Doze retains native color. Adjacent alarm/other rows are not recolored.
+
+Artwork: a bounded Canvas saveLayer with cached SRC_IN Paint colors only the
+native drawClock glyphs or the exact dedicated fingerprint Lottie drawable.
+Native paints, bitmaps, paths, animation timing and sensor operations untouched.
+restoreToCount runs in finally, even if native drawing throws or leaves saves.
+Fingerprint additionally requires the actual current drawable and the normal
+fingerprint state obtained from DeviceEntryIconView.getIconState. Shared foreground
+ImageView, lock/unlock/face icons, background and touch overlay are not tinted.
+AOD, screen-off, clock doze and other clock styles are out of this first slice.
+Extra glyph layers have not yet been profiled on hardware; this is a test build.
+
+On-device synthetic tests, mode=lockscreen: passed.
+- exact date URI, neighboring rows, row reordering, native alpha/dark source
+- repeated refresh independent of previous tint; stateful style exclusion
+- actual software-canvas pixels for white/black/partial-alpha glyphs
+- transparent pixels, native Paint unchanged, Canvas restoration on exception
+These do not prove actual visible hardware lockscreen output.
+
+Runtime: on PID 6568 live date URI and exact normal-state fingerprint drawable
+matched and reached the tint path. NTypeClockView_16B was attached but invisible;
+clock pixel confirmation requires owner showing the lockscreen. Final installation
+reloaded owner SystemUI to PID 8675. Subsequent PID-filtered log buffer was empty;
+do not interpret an empty log as fresh visual confirmation or hook success.
+
+Repeated Vector onPackageReady callbacks with a resource-only APK loader were
+observed during the first installation. IconTintModule now validates the SystemUI
+loader and initializes once, avoiding duplicate hooks/settings listeners. This
+is not claimed to establish/fix the older startup palette-drift root cause.
+
+Normal debug/release APK entries verified as IconTintModule; ThemeProbeModule
+and PaletteProbe listener classes absent. Their sources remain available, but
+debug research entry/listeners now require explicit -PcapabilityProbes builds.
+No root, permission changes, biometric operations or Launcher data clearing.
+
+Final verification: 16 Java suites; 18 Python tests; debug/androidTest/release
+builds and lintDebug passed. A deliberate apply-routing mutation was caught.
+Final installed APK SHA matches the local normal debug artifact. All 71 colors,
+theme JSON and night mode remain exactly unchanged in both profiles (0 and 11).
+Private preferences and remote colors exactly unchanged; no custom color was
+silently written for this test. Owner restart token advanced operationally.
+
+Owner verification: choose a visible custom HEX (e.g. #0077FF) for each of the
+three new 'Блокировка' entries, save, then show the awake lockscreen before
+touching the sensor. Report clock/date/fingerprint separately. Also verify
+stock restoration and no accidental recoloring of adjacent items/lock/face.
+Preserve owner's concurrent edits on any later rollback; never replay old
+palette_journal or extract old private preferences over newer changes.

@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'dev.astra.nothingaccenticons'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'dev.astra.nothingaccenticons'
+        minSdk 36
+        targetSdk 36
+        versionCode 31
+        versionName '0.8.6'
+        testInstrumentationRunner 'dev.astra.nothingaccenticons.SettingsInstrument'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // Capability listeners must never start in an ordinary test installation.
+    if (!project.hasProperty('capabilityProbes')) {
+        sourceSets.debug.java.exclude '**/ThemeProbeModule.java', '**/PaletteProbe.java'
+        sourceSets.debug.resources.exclude 'META-INF/xposed/java_init.list'
+    }
+}
+
+dependencies {
+    implementation 'io.github.libxposed:service:101.0.0'
+    compileOnly 'io.github.libxposed:api:102.0.0'
+}

@@ -1,0 +1,20 @@
+INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+INSTRUMENTATION_RESULT: failure=java.lang.AssertionError: Collection UI
+	at dev.astra.nothingaccenticons.SettingsInstrument.onStart(SettingsInstrument.java:43)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2737)
+Caused by: java.lang.AssertionError: Drawable alpha honored
+	at dev.astra.nothingaccenticons.PaletteCollectionDeviceTest.check(PaletteCollectionDeviceTest.java:54)
+	at dev.astra.nothingaccenticons.PaletteCollectionDeviceTest.run(PaletteCollectionDeviceTest.java:22)
+	at dev.astra.nothingaccenticons.SettingsInstrument.lambda$onStart$1(SettingsInstrument.java:40)
+	at dev.astra.nothingaccenticons.SettingsInstrument$$ExternalSyntheticLambda3.run(D8$$SyntheticClass:0)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2756)
+	at android.os.Handler.handleCallback(Handler.java:995)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loopOnce(Looper.java:283)
+	at android.os.Looper.loop(Looper.java:392)
+	at android.app.ActivityThread.main(ActivityThread.java:9231)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:633)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1026)
+
+INSTRUMENTATION_CODE: 0

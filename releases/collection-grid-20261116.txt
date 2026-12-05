@@ -1,0 +1,73 @@
+Nothing Accent: Home collection and basic-color row, 2026-11-16.
+
+Installed normal debug APK SHA256:
+eaf15928789c9b6da7362e221c323bf3ff001c155d1e22fda810ac5bafbfb6d8
+No capability probes, su, adb root, system-theme writes or explicit target restart.
+
+User-visible changes:
+- Home has a single four-column collection below built-in colors. Leading +
+  occupies the first cell. New rows grow downwards; labels wrap, controls remain
+  native accessible Buttons. Single sources use one circle; stored triples use
+  three source sectors, never an invented generated-role preview.
+- + adds a visual-editor single color with a name, or a copy of a ready preset.
+  Both enter this same local collection. No system application occurs.
+- Sample actions: select into draft, edit sample color, rename, delete.
+  Editing preserves ID and does not mutate an earlier selected draft.
+  Renaming reads the latest document, avoiding an overwrite with stale content.
+- Long press or visible management action enters deletion mode, with upper-right
+  crosses on samples only. Confirmation is Cancel/Delete. Exit button remains
+  available after deleting the last item. Native Back first exits deletion mode;
+  its callback is registered only while Home/delete-mode is active.
+- ColorEditor distinguishes draft editing from collection sample saving in its
+  title/help/action labels. Blank names are rejected before dismissing the input.
+- Built-ins now occupy a horizontally scrollable row of fixed 80dp cells with
+  circle/name/selected-ring. HEX edits update selected state. Chestnut and Rose
+  add brown/pink directions; previous six seed/style pairs remain unchanged.
+  No ellipsis cell; controls do not shrink with the number of colors.
+- Previous Settings saved-theme and backup actions remain available.
+
+Safety and architecture:
+- Initial collection display uses read-only legacy projection, retaining future
+  migration IDs without writing a file at each render. Migration still occurs
+  once before edits and never deletes old preferences.
+- Read-only queries share the existing I/O queue but are not dropped by command
+  busy state. A latch test verifies a queued result behind a busy task.
+- Callbacks verify the current collection view, only redraw that view, and do
+  not replace unsaved seed input. No disk/Binder reads in drawable draw.
+- PaletteSwatch caches its Paint. A pixel test caught setColor clearing Paint
+  alpha; drawable alpha is now combined with each source/border/badge color.
+- Shared UiKit.paletteSample prevents separate implementations of the same cell.
+- Stored triples can be displayed, renamed and deleted, but old single-only
+  selection/edit paths explicitly refuse them. Triple editing/production apply
+  are not claimed implemented. No active-system reference depends on a sample ID.
+
+Checks passed:
+- 19 Java host suites and 18 Python tests.
+- Debug/androidTest/release builds and lintDebug.
+- Device collection_ui: actual source-sector/alpha/selection-ring pixels;
+  grid sizes 0/1/3/4/5/8/17, leading plus and four columns, accessible add/open/
+  long-press/delete/exit; built-in count/HEX/click/selected/touch widths.
+- Real MainActivity flow in injected cache repository: select, edit with same ID,
+  draft independence, long press, Back, long press, delete cancel/accept, exit,
+  add via editor/name, rename with same ID and copy ready Lime preset.
+  Menus/confirmations were driven through the app's accessibility tree.
+- Existing palette_document, ui_navigation and color_editor device modes passed.
+- Stable real screenshot inspected: /tmp/opencode/collection-basics-final.png.
+- Installed APK hash matched local output. Both users 0/11 retain all 71 sampled
+  resources, exact theme JSON and night mode. Private files/preferences and
+  remote settings exactly match the current pre-install snapshot.
+  All scenario test samples stayed in cache sandboxes and were removed.
+
+Private rollback and evidence (do not publish):
+releases/before-collection-grid-20261116-003321/
+Contains original installed APK, current prefs/files, both profile snapshots,
+remote settings, expected-red alpha result and final passing results/checksums.
+No archive restored; no newer user edit replaced. No commit/push.
+
+Still open:
+- Full two-tab picker/wallpaper variants, triple editor and generation, reliable
+  production triple apply, startup palette drift diagnosis, common theme apply.
+- Full Home redesign and four fixed nonpersonal previews.
+- Delete-mode recreation verification, spoken TalkBack, large fonts, light UI,
+  very large collections and final cross-device/firmware acceptance.
+- Tasks 15/16/17 and checkpoint C remain open as full dependency-gated tasks.

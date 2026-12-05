@@ -1,0 +1,6 @@
+Initial accents: ['#ffffdad9', '#ffffdad9', '#ffffddaf']
+Temporary blue seed accents: ['#ffd8e2ff', '#ffdbe2f9', '#fffcd7fb']
+Restored accents: ['#ffffdad9', '#ffffdad9', '#ffffddaf']
+Exact theme JSON and existing palette journal preserved.
+Temporary light: Night mode: no
+Original dark mode restored. Shell access proven; app UID access NOT proven. No visual acceptance claimed.

@@ -1,0 +1,43 @@
+2026-12-05 — Nothing A001, owner profile, installed 0.8.1 / versionCode 26.
+Status: test build; warm theme tinting fixed, verified on the live QC shade and lock screen.
+
+Why elements stayed stock: Iconify themes tint the system white warm, so the neutral
+surfaces resolve to #feeee4 / #ffeee4 (chroma 26-27). Both neutrality checks stopped at
+16 and 24, so every such surface was treated as "not a stock white" and left unchanged.
+Allowance is now 32 for WidgetTint.isLightNeutral and StatusBarColors.foregroundShade,
+and #feeee4 is still rejected for a saturated colour like #fff3c8 or the accent itself.
+
+Measured on the device before -> after (sRGB, screenshot pixels):
+  QC header clock/date    #feeee4 -> #ffdcc5
+  status bar icons        #feeee4 -> #ffdcc5
+  battery (charging)      #1db159 -> #ffdcc5   (glyph tinted on the view, see below)
+  volume slider fill      #ffeee4 -> #f5d5c1 (alpha over the dark panel)
+  volume drawer icons     #feeee4 -> #ffdcc5
+  date widget "5"         #feeee4 -> #ffdcc5
+  weather -13 deg / label #feeee4 -> #ffdcc5
+  pedometer walking dot   #9c8e86 kept (unfilled track keeps its own state colour)
+  Bluetooth page circle   #ffede3 -> #e5c6b1 (90% of the tile accent, same hue)
+
+Battery: on this ROM the status bar glyph does not use the three palette colours passed
+to BatteryMeterView.updateColors; the charging state is painted from its own vectors, so
+the palette proxy could not reach it. The glyph ImageViews are now tinted with the group
+colour after updateColors, keeping the stock bolt cut-out. Low-battery red is therefore
+accent too; the palette mapping (warn yellow, error dark) is unchanged.
+
+Notification dot: the group existed in settings but nothing implemented it. The launcher
+draws the dot from its own color/notification_dot_color_dark|light, so it is now tinted
+by resource name when the group is enabled. ColourBlendr keeps working because it
+regenerates the same system tone.
+
+Build/tests: assembleDebug, assembleDebugAndroidTest and lintDebug passed. 14 host Java
+suites passed (new checks: warm white accepted, accent and warm yellow rejected, date and
+pedometer widget names, darker container arithmetic, notification dot names). 18 Python
+tests passed. Device instrumentation passed for widget_scope, points, palette_document,
+lockscreen, preview_showcase and logo. palette_generator refuses to run while the active
+theme is not managed by this app (precondition, unrelated to this change).
+
+Not verified on the device: the home-screen widgets after the neutral change were seen
+only for the date widget before the last two builds; the pedometer figure and the
+notification dot were not observed in their final state (the phone re-locked during the
+last checks and the PIN is unknown). The volume drawer ringer selector was checked only
+in its compact form. No light-theme pass, no long-run cost measurement.

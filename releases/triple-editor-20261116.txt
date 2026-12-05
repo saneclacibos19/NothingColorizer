@@ -1,0 +1,55 @@
+Nothing Accent: triple accent editor with firmware preview, 2026-11-16.
+
+Installed normal debug APK SHA256:
+623aaf98986f6da02e2751b69b5ba0c6a0fe53e697553331e547f373f7b5fc60
+No capability probes, su, adb root, system-theme writes or explicit target restart.
+
+What was added:
+- ColorEditor now has a triple mode (showTriple) used from the collection.
+  Three labelled accent selectors (primary/secondary/tertiary) each show a round
+  source swatch, its HEX and a selection ring; switching loads that accent into
+  the same HSV/HEX controls.
+- Below the selectors a real preview shows light and dark primary, secondary,
+  tertiary, surface and error roles from NativePaletteGenerator. It is debounced
+  by 140 ms while dragging. If the generator is unavailable the dialog says so and
+  never shows invented colors.
+- Triples are collection-only. The single-only draft selection path still refuses
+  them, and the single editor cannot silently downgrade a stored triple. No system
+  apply happens from this editor.
+- "+" menu gained "Три цвета"; the new triple goes through the same name dialog and
+  the same collection as single colors and copied presets.
+- Triple edits keep the sample ID and unrelated settings; recreation keeps all three
+  sources and the selected accent.
+
+Bugs found and fixed during the slice:
+- After recreation the HEX field showed the edited value while the stale color was
+  saved: `selected` was read before the saved triple was restored and HEX text was
+  restored separately. The triple slot is now updated on every change, so state is
+  consistent.
+- The device test injected its sandbox repository only into the original Activity,
+  so after recreation it wrote the one-time legacy migration into the real
+  collection file. The test now injects the repository into the recreated Activity;
+  the real file was removed and private data matched the previous snapshot exactly.
+  No legacy preference was changed and no user entry was lost.
+
+Evidence:
+- Device triple_editor: selectors, source start color, slot switch, HEX, preview
+  compared with the generator, recreation, collection-only save with stable ID,
+  unrelated settings preserved, single-editor refusal, and new-triple add.
+- Device palette_generator still matches all 42 applied light/dark roles.
+- 19 Java host suites and 18 Python tests; debug/androidTest/release and lintDebug.
+- All other device modes pass; both users 0/11 keep all 71 resources, theme JSON and
+  night mode; private files/preferences and remote settings unchanged.
+- Screenshot inspected: /tmp/opencode/triple-editor-2.png (preview moved above the
+  sliders so it is visible immediately). Not full large-font/light-theme/TalkBack
+  acceptance.
+
+Private rollback and evidence (do not publish):
+releases/before-native-guard-20261116-010453/
+releases/triple-editor-20261116-*/  (results, snapshots, screenshot)
+
+Still open:
+- No production triple apply; the draft/apply path is still single-source.
+- Wallpaper-derived ten triples, full Home, two-tab picker and four fixed previews.
+- Startup palette drift, common theme apply, delete-mode recreation, spoken
+  TalkBack, large fonts, light UI and final cross-device acceptance.

@@ -1,0 +1,53 @@
+Lockscreen target audit, 2026-11-15. Read-only, no APK/settings changes.
+Firmware: Nothing/Galaga/Galaga:16/BP2A.250605.031.A3/2609281137:user/release-keys
+Installed NothingSystemUI APK SHA256:
+1a7f0156871c35db3558309facc90ba8ff0007f0e4ce1ad530686b4acd095d16
+
+Evidence: current SystemUIService dump and selective decompilation of that APK.
+Raw dumps may contain private data; retained only under
+/tmp/opencode/lockscreen-audit-20261115-223305/, not copied into this report.
+Device was not deliberately locked/unlocked; this establishes attached views,
+not visibility or successful tint while the lockscreen is showing.
+
+CLOCK
+Attached small/large lockscreen views are NTypeClockView_16B, IDs
+lockscreen_clock_view / lockscreen_clock_view_large. The small view was invisible
+and the large view gone in the sampled hierarchy, so neither is a pixel proof.
+NTypeClockView_16B.drawClock directly sets its private Paint's SRC_IN color filter
+on every draw: white for dark region / doze / screen-off, otherwise black.
+It draws number bitmaps and colon ovals with that Paint. Setting TextView color
+or only hooking GeneralClockView.refreshColor cannot cover this current style.
+Any prototype must preserve the native region/doze/screen-off policy in stock
+mode and leave time, bitmaps, geometry and alpha unchanged. Do not broadly tint
+Canvas or every Paint; a filter set before drawClock alone is overwritten.
+
+DATE
+Attached KeyguardSliceView has a row with TWO KeyguardSliceTextView children.
+The children have no individual resource IDs in the dump. Positional selection
+or recoloring the whole Slice would be unsafe: the second item may be another
+glance item, and row content can change.
+Current KeyguardSliceProvider declares the exact date URI:
+content://com.android.systemui.keyguard/date
+Its date row is built with that URI. KeyguardSliceView.showSlice retrieves the
+row URI and stores it as each child's tag. This gives a structural candidate
+selector without reading the user's date text. showSlice also calls setText,
+and updateTextColors recolors all children; both refresh paths must be covered.
+Actual date-tag presence in the running view still needs an in-process probe.
+
+FINGERPRINT
+UdfpsController reports sensor ID 0, type 3. Attached hierarchy contains
+device_entry_icon_bg / device_entry_icon_fg and UdfpsAccessibilityOverlay.
+DeviceEntryIconView.setupIconStates loads nt_udfps_lockscreen_fp_breathe into
+its dedicated ntFpDrawable and uses that drawable for FINGERPRINT normal/AOD
+states. The SAME foreground ImageView also hosts LOCK, UNLOCK and FACE states.
+Therefore tinting device_entry_icon_fg unconditionally would also tint other
+symbols; prefer the dedicated fingerprint drawable, with state verification.
+The earlier NTUdfpsView.mScanningAnimView candidate is NOT established as the
+active lockscreen fingerprint path by this evidence.
+DeviceEntryIconViewBinder is under com.android.systemui.keyguard.ui.binder,
+not deviceentry.ui.binder. Its selective Java decompilation had 3 errors;
+do not treat the incomplete binder output as an authoritative tint recipe.
+
+No authentication, touch dispatch, sensor bounds, HBM, illumination, brightness,
+lockout state or biometric settings were changed. No authentication attempted.
+No capability/visual acceptance checkbox closed by this read-only audit.

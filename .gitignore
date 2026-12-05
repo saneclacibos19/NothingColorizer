@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.jks
+*.keystore
+__pycache__/
+releases/*.apk
+releases/*/*.apk
+docs/img/*.orig

@@ -1,0 +1,27 @@
+2026-12-05 — Nothing A001, owner profile, installed 0.8.4 / versionCode 29.
+Status: test build. Pedometer figure tint moved to draw time; not verified in pixels
+because the phone stayed locked after the install.
+
+Pedometer walking figure. com.nothing.hearthstone:id/n_dot_human is an ImageView holding
+res/drawable/anim_human_walking: an animation-list of vector frames filled from
+color/pedometer_walking_circle_color. Owner screenshot after the previous build still
+showed a cream figure (measured about #fff2e9 by eye, JPEG), not the accent #ffdcc5 used
+by the calendar and weather widgets. The previous attempt tinted the frames once from
+cardhost onLayout, before the widget assigned its drawable, so the frames that were drawn
+were never the tinted ones. tintFrameGlyph now runs from the ImageView draw path every
+frame: the view and every frame that has no filter yet get
+PorterDuffColorFilter(SRC_IN, widget accent). Newly inflated frames are filtered on the
+next draw, so re-inflation cannot undo it.
+
+Colour choice: SRC_IN with the widget accent is exactly the colour the calendar and the
+weather text use (measured #ffdcc5 in this theme). Every dot of the figure is one colour
+and no cut-outs have to stay dark, so SRC_IN is correct here.
+
+Unverified: the drawn result after this build. The phone was locked for the whole check
+(mWakefulness=Dozing, PIN unavailable) and the launcher does not draw the home screen
+behind the keyguard, so neither the figure nor the notification dots could be photographed.
+If the figure is still not the accent colour, the remaining suspect is that the widget
+replaces the ImageView per update and draws it through a path other than onDraw.
+
+Build/tests: assembleDebug, assembleDebugAndroidTest and lintDebug passed; 16 host Java
+suites and 18 Python tests passed.

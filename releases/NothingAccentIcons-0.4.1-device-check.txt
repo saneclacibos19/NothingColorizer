@@ -1,0 +1,9 @@
+lighting: 360 real draws / 3 palettes -> 3 filters
+lighting: CPU microseconds / 10,000 software draws; new-filter median=14273 [13813,16269], reused median=9479 [9361,9887]
+porter-duff: 360 real draws / 3 palettes -> 3 filters
+porter-duff: CPU microseconds / 10,000 software draws; new-filter median=13901 [13644,14488], reused median=9431 [9330,9546]
+DrawMethodLookup: all checks passed
+Clock: CPU microseconds / 10,000 method lookups; reflection median=1319 [1297,1329], ClassValue median=170 [102,195]
+NoDraw: CPU microseconds / 10,000 method lookups; reflection median=37520 [37417,38760], ClassValue median=101 [98,104]
+diagnostic keys: CPU microseconds / 100,000 repeated reports; prefixed median=10034 [9948,11602], direct median=1252 [1243,1264]
+PASS: repeated draws, palette changes, method discovery and filter restoration

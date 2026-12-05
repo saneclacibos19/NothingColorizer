@@ -1,0 +1,43 @@
+2026-11-14 — follow-up for palette redesign tasks 02–05.
+Scope: read-only ADB and local APK analysis; no install, instrumentation, settings
+writes, root requests, unlock/lock actions or process restarts in this follow-up.
+
+ADB executable:
+/nix/store/qgjc29lwlgpr409s3k3mck2ki655hpqq-androidsdk/bin/adb
+
+Python: 13 tests passed (8 existing + 5 read-only snapshot tests).
+RED: focused test initially failed because palette_resource_snapshot did not exist.
+GREEN: full unittest discover passed after implementation.
+Device command:
+python3 tests/palette_resource_snapshot.py --adb <executable above>
+Exit 0; 71 resources read; active user 0, theme JSON and night mode stable across read.
+Night mode: yes.
+
+Actual resource samples:
+system_accent1_100    #FFFFDAD9
+system_accent2_100    #FFFFDAD9
+system_accent3_100    #FFFFDDAF
+system_neutral2_700   #FF524343
+system_primary_light #FF8F4A4C
+system_primary_dark  #FFFFB3B4
+system_secondary_light #FF775656
+system_secondary_dark  #FFE6BDBC
+system_tertiary_light #FF755A2F
+system_tertiary_dark  #FFE5C18D
+
+Launcher cached APK SHA-256 and installed base APK SHA-256 matched:
+57ebac65447e0c63a608937f4b1e790c74dd225bbefbf4685c2ec0603746fd5e
+SystemUI APK previously pulled from current firmware:
+1a7f0156871c35db3558309facc90ba8ff0007f0e4ce1ad530686b4acd095d16
+
+Local JADX 1.5.6 selective decompilation succeeded (exit 0):
+ColorScheme, TonalPalette, DynamicScheme, DynamicColors, ThemeOverlayApplier;
+DotRenderer, BubbleTextView; NTClockFaceController, NTClockView, GeneralClockView,
+NDotClockView, SliceClockController, KeyguardSliceView; UdfpsKeyguardView,
+UdfpsFpDrawable, UdfpsLottieViewWrapper, NTUdfpsView; DateView, TriangleFlipPageView.
+
+Not runtime evidence: class presence, hook compatibility, final-field mutation,
+three independent accents, icon/date/fingerprint support, app UID night-mode access.
+Snapshot is sequential, not an atomic or asynchronous-overlay-convergence test.
+No new visual acceptance, biometric checks, or performance claims.
+Details: ../tasks/palette-system-capabilities.md

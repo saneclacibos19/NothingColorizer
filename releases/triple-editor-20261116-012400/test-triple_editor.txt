@@ -1,0 +1,3 @@
+INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+INSTRUMENTATION_RESULT: triple_editor=Three selectors/HEX, firmware-generated light+dark preview, slot switch, recreation, collection-only save, triple preserved against single editor, and new triple add passed in cache sandbox; no system apply
+INSTRUMENTATION_CODE: -1

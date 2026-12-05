@@ -1,0 +1,22 @@
+Native Instrumentation SettingsInstrument, mode sequence, owner user 0.
+
+Before fix (loaded module 0.6.0):
+  Android system_accent1_100 changed to 0xffd8e2ff.
+  DarkIconDispatcherImpl mLightModeIconColorSingleTone remained 0xfff6d9ff.
+  AssertionError: Dispatcher did not follow changed native resource.
+  Original theme string and private palette journal restored by test cleanup.
+
+After installing 0.6.1 and owner restarting SystemUI / Nothing Launcher:
+  INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+  INSTRUMENTATION_RESULT: sequence=Changed Android color and live dispatcher agree: mLightModeIconColorSingleTone: 0xffd8e2ff
+  INSTRUMENTATION_CODE: -1
+
+Post-cleanup independent checks:
+  cmd overlay lookup --user 0 android android:color/system_accent1_100 -> #ffefdbff
+  DarkIconDispatcherImpl mLightModeIconColorSingleTone -> 0xffefdbff
+  DarkIconDispatcherImpl mIconTint -> 0xffefdbff
+  Source seed aa82d8, style TONAL_SPOT restored (the owner's pre-test theme).
+
+Home screenshot showed consistent purple in status bar, app icons, emoji folders,
+calendar, widget graphics, weather and photo tint. The owner then confirmed all works.
+This is not exhaustive widget coverage or a controlled performance/battery test.

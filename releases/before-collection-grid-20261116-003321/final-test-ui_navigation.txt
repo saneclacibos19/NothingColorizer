@@ -1,0 +1,3 @@
+INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+INSTRUMENTATION_RESULT: ui_navigation=Three destinations/icons/labels, backup actions and draft/page recreation passed; no apply invoked
+INSTRUMENTATION_CODE: -1

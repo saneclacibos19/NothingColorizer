@@ -1,0 +1,3 @@
+INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+INSTRUMENTATION_RESULT: logo=Installed adaptive icon, foreground pixels, monochrome geometry/tint and native mask passed; not Launcher visual acceptance
+INSTRUMENTATION_CODE: -1

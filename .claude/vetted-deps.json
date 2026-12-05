@@ -1,0 +1,74 @@
+{
+  "maven:com.google.android.material:material": {
+    "checked_at": "2026-11-13T10:37:43+00:00",
+    "latest": "1.14.0",
+    "versions": {
+      "1.13.0": {
+        "checked_at": "2026-11-13T10:37:43+00:00",
+        "flags": [
+          {
+            "code": "license-unknown",
+            "detail": "",
+            "level": "WARN"
+          },
+          {
+            "code": "no-repo",
+            "detail": "",
+            "level": "WARN"
+          }
+        ],
+        "verdict": "WARN"
+      }
+    }
+  },
+  "maven:com.google.android.material:material-color-utilities": {
+    "checked_at": "2026-11-15T20:05:58+00:00",
+    "flags": [
+      {
+        "code": "not-found",
+        "detail": "",
+        "level": "CRITICAL"
+      }
+    ],
+    "not_found": true,
+    "verdict": "CRITICAL"
+  },
+  "maven:io.github.libxposed:service": {
+    "checked_at": "2026-11-13T10:42:29+00:00",
+    "latest": "102.0.0",
+    "versions": {
+      "101.0.0": {
+        "checked_at": "2026-11-13T10:42:29+00:00",
+        "flags": [],
+        "verdict": "OK"
+      },
+      "102.0.0": {
+        "checked_at": "2026-11-13T10:38:11+00:00",
+        "flags": [],
+        "verdict": "OK"
+      },
+      "102.0.1": {
+        "checked_at": "2026-11-13T10:37:43+00:00",
+        "flags": [
+          {
+            "code": "version-not-found",
+            "detail": "latest is 102.0.0",
+            "level": "CRITICAL"
+          }
+        ],
+        "verdict": "CRITICAL"
+      }
+    }
+  },
+  "maven:io.github.skylot:jadx-core": {
+    "checked_at": "2026-11-15T19:55:22+00:00",
+    "latest": "1.5.6",
+    "versions": {
+      "1.5.6": {
+        "checked_at": "2026-11-15T19:55:22+00:00",
+        "flags": [],
+        "verdict": "OK"
+      }
+    }
+  }
+}

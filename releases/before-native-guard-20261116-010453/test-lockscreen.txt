@@ -1,0 +1,3 @@
+INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+INSTRUMENTATION_RESULT: lockscreen=Date URI isolation/alpha/position, glyph RGB/alpha pixels, native Paint and exception Canvas restore passed; not live lockscreen acceptance
+INSTRUMENTATION_CODE: -1

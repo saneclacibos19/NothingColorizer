@@ -1,0 +1,37 @@
+2026-11-14 — Nothing A001, owner profile, installed 0.8.0 / versionCode 25.
+Status: test build; real screen-time dot widget verified in current dark theme.
+
+Final build: assembleDebug, assembleDebugAndroidTest, lintDebug passed.
+Host: 14 Java suites and 8 Python tests passed.
+Android SettingsDocument: appearance roundtrip and 14 invalid documents rejected.
+Android Canvas: 1000 draws, cached Paint references, original alpha in pixels,
+exact red warning pixels, restore after draw exception, zero usage/null Paints passed.
+WidgetScope: provider metadata, reattachment cache, foreign provider exclusion passed.
+
+Real MainActivity.publishRemote, temporary appearance 120 / 40:
+Launcher PID 14927 -> 16093, stable, no restart after identical save.
+SystemUI PID unchanged. Original remote settings restored and verified.
+Repeated temporary minimum, maximum and stock tests also passed; no restart loop.
+
+Actual screenshot sample centers, RGB:
+  50 / 60: active 127,118,118; inactive 79,70,70.
+ 150 / 60: active 255,255,255; inactive 175,171,171.
+   stock: active 255,237,236; inactive 56,46,46.
+Background: 34,25,25 in all cases.
+Two 360x360 photo crops were byte-identical to the baseline for all three cases.
+
+UI: both sliders visible; draft retained on reopen; Cancel discarded a subsequent
+slider edit; Reset returned both controls to 100 / 0. Original saved draft retained.
+
+Found during real minimum-brightness test: inactive dots could become brighter
+than active dots in the anti-merging fallback. Added failing regression test,
+fixed the fallback, rebuilt/reinstalled and repeated actual minimum/maximum/stock.
+The pixel samples above are from the corrected build.
+
+Limits: no real day-theme, palette-transition/rebinding, or reached-red-threshold
+test in this session. Color policy/day roles/warning red are tested in model/Canvas,
+not claimed as full-device evidence. SystemUI automatic apply remains separately
+unverified. No long-run CPU/GPU/RAM/battery improvement is claimed.
+
+Rollback: baseline-0.7.1-before-widget-appearance/README.md.
+Risk checklist: ../tasks/widget-appearance-checks.md.

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="qs">global</string>
+    <string name="folders">global</string>
+    <string name="seed">#aa82d8</string>
+    <string name="emoji">global</string>
+    <string name="global">accent</string>
+    <string name="overrides"></string>
+    <string name="icons">global</string>
+    <string name="widgets">global</string>
+    <string name="battery">global</string>
+    <string name="enabled">true</string>
+    <string name="volume">global</string>
+    <string name="navigation">global</string>
+    <string name="brightness">global</string>
+    <string name="header">global</string>
+    <string name="style">TONAL_SPOT</string>
+    <string name="status">global</string>
+</map>

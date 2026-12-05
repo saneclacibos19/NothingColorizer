@@ -1,0 +1,16 @@
+--------- beginning of crash
+E/AndroidRuntime(32372): FATAL EXCEPTION: main
+E/AndroidRuntime(32372): Process: dev.astra.nothingaccenticons, PID: 32372
+E/AndroidRuntime(32372): java.lang.NullPointerException: Attempt to invoke virtual method 'android.app.Dialog dev.astra.nothingaccenticons.ColorEditor.getDialog()' on a null object reference
+E/AndroidRuntime(32372): 	at dev.astra.nothingaccenticons.ColorEditorDeviceTest.dialog(ColorEditorDeviceTest.java:66)
+E/AndroidRuntime(32372): 	at dev.astra.nothingaccenticons.ColorEditorDeviceTest.lambda$run$1(ColorEditorDeviceTest.java:55)
+E/AndroidRuntime(32372): 	at dev.astra.nothingaccenticons.ColorEditorDeviceTest$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+E/AndroidRuntime(32372): 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2756)
+E/AndroidRuntime(32372): 	at android.os.Handler.handleCallback(Handler.java:995)
+E/AndroidRuntime(32372): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+E/AndroidRuntime(32372): 	at android.os.Looper.loopOnce(Looper.java:283)
+E/AndroidRuntime(32372): 	at android.os.Looper.loop(Looper.java:392)
+E/AndroidRuntime(32372): 	at android.app.ActivityThread.main(ActivityThread.java:9231)
+E/AndroidRuntime(32372): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime(32372): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:633)
+E/AndroidRuntime(32372): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1026)

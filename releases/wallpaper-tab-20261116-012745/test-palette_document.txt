@@ -1,0 +1,3 @@
+INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+INSTRUMENTATION_RESULT: palette_document=Legacy/v2 roundtrip, atomic collection CRUD/failure recovery, Activity migration and real backup callbacks/confirmation/cancel/merge passed in cache sandboxes; no real preferences or system writes
+INSTRUMENTATION_CODE: -1

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="color_hex" />
+    <item type="id" name="color_hue" />
+    <item type="id" name="color_saturation" />
+    <item type="id" name="color_value" />
+    <item type="id" name="color_sample" />
+</resources>

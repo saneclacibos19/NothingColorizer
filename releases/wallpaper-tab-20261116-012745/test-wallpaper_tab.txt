@@ -1,0 +1,3 @@
+INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+INSTRUMENTATION_RESULT: wallpaper_tab=Wallpaper colors=2, ten distinct triples; monochrome lifted; UI shows ten cells; read-only
+INSTRUMENTATION_CODE: -1

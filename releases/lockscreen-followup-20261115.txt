@@ -1,0 +1,49 @@
+Lockscreen follow-up to owner's screenshot, 2026-11-15.
+The first clock implementation FAILED visual acceptance: clock stayed white.
+The owner additionally requested alarm text/icon and charging indication text.
+
+Root cause of clock hook installation failure:
+NTypeClockView_16B inherits non-public clock state from NTClockView. Public
+Class.getMethod lookup was incorrect. Decompiled getter aliases also are not
+a reliable raw JVM method-name contract. Replaced getter lookup with verified
+base fields isDoze/isScreenOff/isRegionDark. A host regression uses a subclass
+with private base fields, including null region, bright region, doze and off.
+
+New lock_alarm group selects content://com.android.systemui.keyguard/alarm.
+Both text and actual ImageSpan drawable are tinted. Exact URI matching, date,
+other rows and stateful styles retain their existing isolation behavior.
+New lock_charging group tracks native INDICATION_TYPE_BATTERY objects in
+KeyguardIndicationRotateTextViewController.updateIndication; after native
+KeyguardIndicationTextView.setNextIndication only a matched battery message is
+eligible. Native color/alpha are the source; semantic colors such as warning
+red, stateful colors, doze and other indication types are left native.
+No user text matching, battery/sensor state manipulation or authentication calls.
+Weak keys and weak controller values avoid a message-controller retention cycle.
+
+Checks passed:
+- 17 host Java suites, 18 Python tests
+- debug, androidTest and release APK builds; lintDebug
+- device mode=lockscreen, including alarm text and ImageSpan pixel tint;
+  charging type isolation, alpha, red exclusion and unchanged message content
+- previous date URI/alpha/stateful/repeated-refresh tests and glyph layer pixel/
+  exception/Canvas/native Paint checks also ran
+
+Owner SystemUI reloaded 8675 -> 16320. PID 16320 module logs confirmed:
+  date URI matched; alarm URI matched;
+  NType clock draw matched and color layer applied;
+  normal fingerprint drawable/state matched.
+This proves the corrected clock hook runs, NOT that the owner has accepted
+the resulting hardware-rendered color. Charging live match has not yet been
+observed: sampled controller was unlocked, indication queue empty, USB charging.
+Owner must show the awake lockscreen again to check clock/alarm/charging text.
+
+Fresh pre-change state saved privately (do not publish):
+releases/before-lockscreen-followup-20261115-231633/
+Installed final debug APK SHA256:
+d091cb8b877a3dd1afc6b6c016276fc927516c936ebe871560bcd772df1e7c3f
+Installed SHA matches the local APK. All 71 resources, exact theme JSON and night
+mode unchanged for both users 0/11. Current private preferences and remote colors
+also unchanged. No old palette_journal rollback or preference extraction.
+No wallpaper scope added; wallpaper APK inspection was read-only exploration.
+Still limited to current NType style; AOD remains native. Glyph-layer hardware
+performance and stock/custom behavior still need the full visual acceptance matrix.

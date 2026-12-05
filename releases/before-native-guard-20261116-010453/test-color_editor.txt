@@ -1,0 +1,3 @@
+INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+INSTRUMENTATION_RESULT: color_editor=HSV controls/HEX validation/cancel/draft-only accept and Activity recreation passed; no system apply invoked
+INSTRUMENTATION_CODE: -1

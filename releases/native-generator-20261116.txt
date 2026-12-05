@@ -1,0 +1,49 @@
+Nothing Accent: firmware-native palette generator, 2026-11-16.
+
+Installed normal debug APK SHA256:
+1393d7c32ef72553d218741727621ab5b66e95b71ae43cc2892dc079d1f56f6d
+No capability probes, su, adb root, system-theme writes or explicit target restart.
+
+What was added:
+- NativePaletteGuard serializes the temporary native Monet flag per controller with a
+  reentrant lock, so overlapping reevaluateSystemTheme callbacks cannot restore the
+  flag while another evaluation is inside its callback. It is now wired into
+  NativePaletteTint in place of the previous inline boolean. Managed history is per
+  controller, exceptions restore the flag, and an already-enabled native Monet is
+  left enabled. A deterministic two-thread regression test covers the overlap.
+- NativePaletteGenerator resolves all 21 roles for light and dark using the firmware's
+  own libmonet classes, loaded read-only from the installed SystemUI APK through a
+  DexClassLoader. No HCT/Monet math is reimplemented and no dependency was added.
+  It never registers overlays, writes settings or touches other processes.
+- Single source uses the stock style scheme. Triple follows the previously proven
+  probe: neutral/error/style/contrast and the first source HCT stay, secondary and
+  tertiary take their own source hue with this style's chroma. The firmware rule that
+  replaces a zero/near-grey seed (chroma < 5) with the stock blue is reproduced.
+- Unsupported style, unreadable APK, incompatible classes or a non-opaque role fail
+  explicitly; the generator never invents a palette. Results are cached by
+  style+source, and a repeat is deterministic.
+
+Evidence:
+- Device palette_generator: all 42 generated light/dark roles equal the framework
+  resources system_*_light/dark of the palette actually applied (#bd4e55,
+  TONAL_SPOT) with zero mismatches. This is real firmware output, not a model.
+- First generation 31-55 ms, cached repeat 0 ms.
+- Triple keeps primary/surface/error and changes secondary/tertiary; the other six
+  supported styles produce complete role maps; CONTENT is refused.
+- 19 Java host suites and 18 Python tests; debug/androidTest/release and lintDebug.
+- Device collection_ui, palette_document, ui_navigation, color_editor, logo and
+  lockscreen modes still pass.
+- Installed APK hash matched local output. Both users 0/11 retain all 71 sampled
+  resources, exact theme JSON and night mode; private files/preferences and remote
+  settings are unchanged from the pre-install snapshot.
+
+Private rollback and evidence (do not publish):
+releases/before-native-guard-20261116-010453/
+releases/native-generator-20261116-*/  (generator + guard results and snapshots)
+
+Still open:
+- Generator is not yet used by UI previews, the triple editor or any apply path.
+- Reliable production triple apply, startup palette drift diagnosis, common theme
+  apply, full Home, two-tab picker and four fixed previews remain open.
+- Delete-mode recreation, spoken TalkBack, large fonts, light UI and final
+  cross-device/firmware acceptance remain open.

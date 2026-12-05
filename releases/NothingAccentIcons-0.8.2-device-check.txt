@@ -1,0 +1,42 @@
+2026-12-05 — Nothing A001, owner profile, installed 0.8.2 / versionCode 27.
+Status: test build. Battery, notification dot and Bluetooth container changed; padlock
+and the pedometer figure did not reach the drawn pixels on this device.
+
+Battery (status bar and QC shade). Root cause: the ROM never calls
+BatteryLayersDrawable.setColors on the status bar path, so the palette proxy that existed
+there was dead code and the charging palette kept its stock green. The palette is now
+replaced where it is actually applied, in updateColorProfile(boolean, ColorProfile,
+BatteryColors) (StatusBarTint.themedPalette). Measured on the locked phone: the glyph is
+#ffdcc5 (Iconify BASIC accent), not #1db159. A view-level ImageView tint was tried first
+and removed: it flattened the composite, so the charging bolt disappeared.
+
+Notification dot. The launcher reads com.nothing.launcher:color/shortcut_dot_color
+(#e4e6ae here, the green circle on folders and app icons), not notification_dot_color_*.
+Both names are now tinted by the notification_dot group (ForegroundTint.isNotificationDot,
+IconTintModule). Not seen drawn after the change: the phone was locked for the rest of the
+session. The group is applied by restarting the launcher, which the app already does when
+settings are saved.
+
+Bluetooth tile container. bluetooth_page_icon_container_open_color now resolves from the
+tile accent (accent1_100) at 90%, so it is a darker step of the tile instead of a lighter
+or grey tone: measured #e5c6b1 on #ffdcc5.
+
+Volume panel. Slider fill and the selected ringer background use the tile accent shade
+instead of accent1_50: measured fill #f5d5c1 over the dark panel.
+
+Not achieved:
+  Lockscreen padlock. LockPadlockTint hooks LockIcon (constructor plus updateColor); the
+  glyph still renders white. The padlock on this ROM is not driven by that colour, and the
+  group therefore has no visible effect yet. It stays in the UI as a no-op for now.
+  Pedometer walking figure. It is drawn by WidgetProgressLayout from a colour that is not
+  read through the hooked launcher resource path (a diagnostic dump showed only
+  walking_circle_color, walking_dot_color and text_color reads). The figure stays #feeee4
+  while the date, weather and clock widgets are accent. pedometer_group_icon_color was
+  added to the whitelist for the vector frames, which did not change the drawn pixels.
+
+Build/tests: assembleDebug, assembleDebugAndroidTest and lintDebug passed. 16 host Java
+suites and 18 Python tests passed. Device instrumentation passed for widget_scope, points,
+palette_document, lockscreen and preview_showcase.
+
+Not verified: the notification dot and the home-screen widgets after this build (locked
+phone, no PIN available), the expanded volume drawer, light theme, long-run cost.

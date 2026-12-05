@@ -1,0 +1,233 @@
+Nothing/Galaga/Galaga:16/BP2A.250605.031.A3/2609281137:user/release-keys
+    versionCode=25 minSdk=36 targetSdk=36
+    versionName=0.8.0
+      android.permission.WRITE_SECURE_SETTINGS: granted=true
+      android.permission.WRITE_SECURE_SETTINGS: granted=false, userId=10
+      android.permission.WRITE_SECURE_SETTINGS: granted=false, userId=11
+Night mode: yes
+com.google.android.networkstack.tethering
+[x] com.mediatek.networkstack.tethering.googleoverlay
+[x] com.google.android.overlay.gmsconfig.tetheringentitlement
+
+com.google.android.cellbroadcastservice
+[x] com.google.android.cellbroadcastservice.overlay.all_devices
+
+com.google.android.go.networkstack
+--- com.mediatek.networkstack.gooverlay
+
+com.nothing.ntessentialspace
+--- com.nothing.ntessentialspace.overlay.all_devices
+--- com.nothing.ntessentialspace.overlay.galaga
+--- com.nothing.ntessentialspace.extradark.overlay
+
+com.nothing.gallery
+[x] com.nothing.gallery.overlay.config
+
+com.android.networkstack
+--- com.mediatek.networkstack.overlay
+
+com.nothing.user.center
+[ ] com.nothing.user.center.extradark.overlay
+
+com.android.carrierconfig
+[x] com.android.carrierconfig.overlay.product
+[x] com.android.carrierconfig.overlay.vendornt
+
+com.nothing.ntfactorytest
+[x] com.nothing.ntfactorytest.overlay.galaga
+
+android
+[x] com.mediatek.frameworkresoverlay
+[x] com.mediatek.FrameworkResOverlayExt
+[x] android.overlay.common.galaga.vnd
+[x] com.google.android.overlay.modules.captiveportallogin.forframework
+[x] com.google.android.overlay.gmsconfig.asi
+[x] com.google.android.overlay.gmsconfig.common
+[x] com.google.android.overlay.gmsconfig.comms
+[x] com.google.android.overlay.gmsconfig.gsa
+[x] com.google.android.overlay.gmsconfig.geotz
+[x] com.google.android.overlay.gmsconfig.healthconnect
+[x] com.google.android.overlay.gmsconfig.personalsafety
+[x] com.google.android.overlay.gmsconfig.photos
+[x] com.google.android.overlay.gmsconfig.searchselector
+[x] com.google.android.overlay.modules.ext.services
+[x] com.google.android.overlay.modules.healthfitness.forframework
+[x] com.google.android.overlay.modules.permissioncontroller.forframework
+[x] com.google.android.overlay.modules.modulemetadata.forframework
+--- com.google.android.verifier.overlay
+[x] android.auto_generated_rro_product__
+[x] android.overlay.common.all_devices
+[x] android.overlay.common.galaga
+[x] android.overlay.common.galaga.row
+[x] com.nothing.launcher.overlay.config
+[x] com.nothing.wallpaper.overlay.config
+[ ] com.android.internal.display.cutout.emulation.corner
+[ ] com.android.internal.display.cutout.emulation.double
+[ ] com.android.internal.display.cutout.emulation.hole
+[ ] com.android.internal.display.cutout.emulation.tall
+[ ] com.android.internal.systemui.navbar.threebutton
+[ ] com.android.theme.font.notoserifsource
+[ ] com.android.internal.display.cutout.emulation.waterfall
+[ ] com.android.internal.systemui.navbar.transparent
+[ ] com.android.role.notes.enabled
+[x] com.android.internal.systemui.navbar.gestural
+[ ] IconifyComponentIPAS12.overlay
+[ ] IconifyComponentIPAS8.overlay
+[ ] IconifyComponentAMAC.overlay
+[ ] IconifyComponentIPAS3.overlay
+[ ] IconifyComponentIPAS14.overlay
+[ ] IconifyComponentIPAS5.overlay
+[ ] IconifyComponentIPAS11.overlay
+[ ] IconifyComponentIPAS7.overlay
+[ ] IconifyComponentIPAS13.overlay
+[ ] IconifyComponentIPAS9.overlay
+[ ] IconifyComponentIXCC.overlay
+--- IconifyComponentDynamic1.overlay
+[ ] IconifyComponentIPAS10.overlay
+[ ] IconifyComponentIPAS6.overlay
+[ ] IconifyComponentIPAS2.overlay
+[ ] IconifyComponentIPAS4.overlay
+[ ] IconifyComponentIPAS1.overlay
+[ ] IconifyComponentCR1.overlay
+[ ] IconifyComponentSIS.overlay
+[ ] IconifyComponentTSTFRM.overlay
+[x] IconifyComponentAMGC.overlay
+[x] com.android.systemui:neutral
+[x] com.android.systemui:accent
+[x] com.android.systemui:dynamic
+
+com.nothing.launcher
+--- com.nothing.launcher.overlay.vendor
+[ ] com.nothing.launcher.extradark.overlay
+
+com.android.launcher3
+--- IconifyComponentNBMP2.overlay
+--- IconifyComponentDynamic4.overlay
+
+com.android.settings.intelligence
+[ ] com.android.settings.intelligence.extradark.overlay
+
+com.nothing.ntessentialrecorder
+--- com.nothing.ntessentialrecorder.extradark.overlay
+
+com.google.android.permissioncontroller
+[x] com.google.android.overlay.modules.permissioncontroller
+[x] com.google.android.permissioncontroller.overlay.nothing
+[ ] com.google.android.permissioncontroller.extradark.overlay
+
+com.android.providers.settings
+--- com.mediatek.SettingsProviderResOverlay
+[x] com.nt.android.overlay.gmsconfig.settingsprovider
+[x] com.android.providers.settings.overlay.common
+
+com.google.android.apps.wellbeing
+--- IconifyComponentSIP2.overlay
+
+com.google.android.devicelockcontroller
+[x] com.google.android.overlay.devicelockcontroller
+
+com.nothing.thirdparty
+[ ] com.nothing.thirdparty.extradark.overlay
+
+com.nothing.weather
+[ ] com.nothing.weather.extradark.overlay
+
+com.google.android.networkstack
+[x] com.mediatek.networkstack.nongooverlay
+[x] android.overlay.common.networkstack
+[ ] android.overlay.chinanw.networkstack
+
+com.nothing.hearthstone
+[ ] com.nothing.hearthstone.extradark.overlay
+
+com.google.android.gms
+--- IconifyComponentSIP3.overlay
+
+com.android.wifi.resources
+--- com.android.wifi.resources.overlay
+--- com.android.wifi.disable_dual.resources.overlay
+--- com.mediatek.wifi.system.resources.overlay
+
+com.google.android.apps.nexuslauncher
+--- IconifyComponentNBMP1.overlay
+--- IconifyComponentDynamic3.overlay
+
+com.google.android.safetycenter.resources
+[x] com.nt.android.overlay.gmsconfig.safetycenter
+
+com.android.intentresolver
+[ ] com.android.intentresolver.extradark.overlay
+
+com.google.android.connectivity.resources
+[x] com.android.connectivity.resources.nt.all.overlay
+
+com.android.networkstack.tethering
+--- com.mediatek.networkstack.tethering.overlay
+
+com.google.android.documentsui
+[x] com.google.android.overlay.modules.documentsui
+
+com.nothing.userguide
+[x] com.nothing.userguide.overlay.galaga
+[ ] com.nothing.userguide.extradark.overlay
+
+com.example.demo
+--- com.example.demo.extradark.overlay
+
+com.android.settings
+--- com.mediatek.MtkSettingsResOverlay
+[x] com.android.settings.overlay.base
+[x] com.android.settings.overlay.galaga
+[x] com.nt.android.overlay.gmsconfig.odad
+[x] com.nt.android.overlay.gmsconfig.settings
+[x] com.android.settings.overlay.personalsafety
+[x] com.android.settings.overlay.turbo
+[x] com.android.settings.sys.overlay.all_devices
+[ ] com.android.settings.extradark.overlay
+--- IconifyComponentDynamic5.overlay
+[ ] IconifyComponentSIP1.overlay
+
+com.google.android.wifi.resources
+[x] com.android.wifi.mainline.resources.overlay
+[x] com.android.wifi.mainline.disable_dual.resources.overlay
+[x] com.android.wifi.mainline.overlay.common
+[x] com.android.wifi.mainline.overlay.galaga
+[x] com.mediatek.wifi.system.mainline.resources.overlay
+
+com.android.systemui
+[x] com.android.systemui.overlay.gms
+[x] com.android.systemui.overlay.all_devices
+[x] com.android.systemui.overlay.galaga
+[ ] com.android.systemui.extradark.overlay
+[ ] IconifyComponentIPSUI6.overlay
+[ ] IconifyComponentIPSUI11.overlay
+[ ] IconifyComponentPCBG.overlay
+[ ] IconifyComponentIPSUI8.overlay
+[ ] IconifyComponentIPSUI13.overlay
+[ ] IconifyComponentIPSUI3.overlay
+--- IconifyComponentDynamic2.overlay
+[ ] IconifyComponentIPSUI5.overlay
+[ ] IconifyComponentIPSUI10.overlay
+[ ] IconifyComponentIPSUI7.overlay
+[ ] IconifyComponentIPSUI12.overlay
+[ ] IconifyComponentIPSUI9.overlay
+[ ] IconifyComponentIPSUI14.overlay
+[ ] IconifyComponentDM.overlay
+[ ] IconifyComponentSGIC.overlay
+[ ] IconifyComponentQSC.overlay
+[ ] IconifyComponentIPSUI2.overlay
+[ ] IconifyComponentIPSUI4.overlay
+[ ] IconifyComponentIPSUI1.overlay
+[ ] IconifyComponentWIFI.overlay
+[ ] IconifyComponentCR2.overlay
+[ ] IconifyComponentNFN.overlay
+
+com.android.setupwizard.overlay
+--- com.android.setupwizard.overlay.overlay.base
+
+com.nothing.wallpaper
+[ ] com.nothing.wallpaper.extradark.overlay
+
+com.google.android.cellbroadcastreceiver
+[x] com.mediatek.cellbroadcastuiresoverlay
+

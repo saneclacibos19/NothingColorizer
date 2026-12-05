@@ -1,0 +1,32 @@
+2026-12-05 — Nothing A001, owner profile, installed 0.8.3 / versionCode 28.
+Status: test build. Pedometer figure tint changed; the dot hook now reaches the real
+resource. Verified on the phone only where the screen was reachable.
+
+Pedometer walking figure. The figure is com.nothing.hearthstone:id/n_dot_human, an
+ImageView filled with res/drawable/anim_human_walking, an animation-list whose frames are
+vector drawables filled with color/pedometer_walking_circle_color. Those frames are not
+TintAware and the frame list is not an AnimationDrawable the drawable tint path accepts,
+so the previous white-list tint only produced the stock #feeee4 while the rest of the
+widget was already accent. The view now gets an explicit
+PorterDuffColorFilter(SRC_IN) in inspectTree (WidgetViews) and the same filter is set on
+every frame of the animation list, because DrawableContainer does not forward a filter to
+its frames. Every dot of the figure is one colour, so SRC_IN does not lose any cutout.
+
+Notification dot. Confirmed in the launcher log: "Notification dot applied:
+com.nothing.launcher:color/shortcut_dot_color" is emitted at launcher start, so the hook
+now receives the resource the dots are actually drawn from. The drawn result could not be
+photographed (see below).
+
+Battery. Unchanged from 0.8.2: the palette is replaced in updateColorProfile, the glyph
+reads #ffdcc5 and not #1db159.
+
+Still not working:
+  Lockscreen padlock. LockPadlockTint hooks the LockIcon constructor and updateColor; the
+  glyph stays white on the phone. The group is present but has no visible effect.
+  Verification gap for the figure and the dots: after this build the phone stayed locked
+  (mWakefulness=Dozing, PIN unavailable), and the launcher does not draw the home screen
+  behind the keyguard, so both changes were only confirmed up to the launcher hook log,
+  not in pixels.
+
+Build/tests: assembleDebug, assembleDebugAndroidTest and lintDebug passed; 16 host Java
+suites and 18 Python tests passed.

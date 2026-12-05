@@ -1,0 +1,69 @@
+System theme capability probe, 2026-11-14.
+Device: Nothing A001; active user 0; module app UID 10385, owner SystemUI UID 10229.
+No su/adb-root, permission grants, data clearing or palette-journal restore invoked.
+
+Rollback snapshot (private; do not publish its contents):
+before-systemui-theme-probe-20261114-232112/
+Contains installed APK, current private settings, palette JSON, original night mode,
+and SHA256SUMS. Older baselines were not overwritten.
+
+Prototype is in app/src/debug only. Debug entry: ThemeProbeModule.
+Release APK entry remains IconTintModule; ZIP/DEX inspection found no
+ThemeProbeModule in app-release-unsigned.apk.
+15 Java suites passed; debug, androidTest, release builds and lintDebug passed.
+
+Request transport: libxposed authenticated remote preference group theme_probe,
+key request. Listener-only; startup state ignored; owner-only; expected fixed mode
+required; target only NO/YES; 5-second expiry; duplicate and bounded request budget.
+No public receiver, shell command execution, arbitrary target UID or app-night-mode API.
+Probe refuses an existing diagnostic request and restores the original mode and
+removes its own request in finally; concurrent third-party values are not overwritten.
+
+Initial lifecycle-hook attempt did not register a listener: onPackageReady can
+arrive after Application callbacks on this framework. Debug-only fallback reads
+the current Application; SystemUIApplication.onCreate is used only if needed.
+Ready log observed in owner SystemUI PID 21199.
+
+First restart check used pidof and was invalid because user 11 also had SystemUI.
+Corrected to select the process by numeric UID < 100000 in ps; verified owner PIDs:
+19801 -> 20870 -> 21199. Do not count another user's surviving PID as a new owner PID.
+
+Probe 1 (configured system mode):
+theme_bridge_mode=1
+theme_bridge_observed=Night mode: no
+theme_bridge_restored=2
+INSTRUMENTATION_CODE=-1
+
+Probe 2 (starting from temporary shell light; command executed inside SystemUI):
+theme_bridge_mode=2
+theme_bridge_observed=Night mode: yes
+theme_bridge_restored=1
+INSTRUMENTATION_CODE=-1
+Outer test then restored original Night mode: yes.
+
+Successful instrumentation means this real system-mode probe passed; it does not
+prove three independent accents, UI rendering convergence, or production apply UX.
+
+Cleanup:
+Installed original pre-probe APK again via install -r; owner SystemUI restarted
+21199 -> 21591 via the existing authenticated restart command (not root).
+Installed APK SHA exactly matched saved installed.apk.
+Original night-mode output and palette JSON matched exactly.
+All private shared_prefs file contents matched the pre-probe archive exactly.
+Read-only remote colors matched original values (calendar=accent, global=accent).
+Diagnostic requests removed; operational systemui_0 restart token intentionally
+advanced and was not restored (restoring a command token would issue another restart).
+
+User-11 SystemUI PID 19416 disappeared during the experiment. Exit-info explicitly
+reports OTHER KILLS BY SYSTEM / TOO MANY EMPTY PROCS at 23:23:08, not a probe restart.
+This is not proof of complete profile/theme isolation; that still needs testing.
+
+Nonfatal existing SystemUI hook errors were also observed when the framework called
+the package callback with a classloader containing Key Mapper APK resources:
+ThemeOverlayController / BrightnessSliderView / DarkIconDispatcherImpl class lookup
+failed on that loader. No claim of full SystemUI hook compatibility is made here.
+
+Remaining: production command/ack and persistence, full no-op/replay/denial tests,
+automatic/custom mode policy, visual convergence, profile scope, and integration
+with the future palette model. Do not ship this bounded diagnostic listener as
+the production theme controller.

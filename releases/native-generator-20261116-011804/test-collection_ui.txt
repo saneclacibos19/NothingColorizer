@@ -1,0 +1,3 @@
+INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+INSTRUMENTATION_RESULT: collection_ui=Grid/plus/source pixels/alpha; actual Home add/copy/select/edit/rename/delete-confirm-cancel and draft independence passed in cache sandbox; no real user data writes
+INSTRUMENTATION_CODE: -1

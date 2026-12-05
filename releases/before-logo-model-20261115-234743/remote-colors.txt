@@ -1,0 +1,3 @@
+INSTRUMENTATION_RESULT: access=Доступ к системной палитре есть. Root для цвета и Monet style не нужен.
+INSTRUMENTATION_RESULT: remote={battery=global, brightness=global, emoji=global, enabled=true, folders=global, global=accent, header=global, icons=global, navigation=global, overrides=, qs=global, seed=#bd4e55, status=global, style=TONAL_SPOT, volume=global, widget_calendar=accent, widget_photo=accent, widget_weather=accent, widgets=global}
+INSTRUMENTATION_CODE: -1

@@ -1,0 +1,82 @@
+Nothing Accent: editor and palette-library slices, 2026-11-16.
+
+Installed normal debug APK SHA256:
+d431ca2bd56818498eae2bc49475aefdcd98dbef27bf7eef65ffee104ad02339
+No capability probes, root, overlay changes, system theme change or explicit
+Launcher/SystemUI restart were used for these slices.
+
+User-visible:
+- Visual single-color editor on Home and custom element/widget colors.
+  Native HSV conversion, spectrum/saturation/value tracks, live sample,
+  HEX validation, accessible +/-1 controls and scrollable content.
+  Accept changes only the draft; Cancel does not change it.
+  DialogFragment retains selected color/HSV/raw HEX across Activity recreation.
+- Existing named-preset Save/Load now uses a unified private PaletteLibrary.
+  Legacy presets are imported once without deleting/modifying their original
+  preferences. Same-name saving preserves ID. Loading still explicitly confirms
+  system application; stored independent triples are never passed to the old
+  single-seed apply as though they were fully supported.
+- Separate collection export/import actions preserve legacy settings v1 backup.
+  Import validates everything, then confirms additive merge: no deletion or
+  overwrite of current entries, exact sample duplicate suppression, new ID for
+  conflicting incoming content. No automatic system application.
+
+Storage:
+- PaletteDocument v2 represents one/three source colors plus allowlisted settings.
+  Legacy v1 conversion and invalid versions/types/HEX/counts are tested.
+- PaletteLibrary stores ordered immutable samples in app-private AtomicFile.
+  Own process-wide lock, bounded reads/writes, finish/failWrite, post-write check.
+  Corrupt input is preserved and reported, not silently reset.
+  Collection backup excludes operational commands, rollback journal and the
+  local legacy-migration marker. Import/export size bounded at 1MiB.
+- Official AtomicFile contract checked via Context7 Android Developers docs:
+  https://developer.android.com/reference/android/util/AtomicFile
+  Native HSV contract checked at:
+  https://developer.android.com/reference/android/graphics/Color
+  No dependency or permission added.
+
+Verification:
+- 19 Java host suites and 18 Python tests.
+- Debug, androidTest, release builds and lintDebug.
+- Device color_editor: HSV boundaries, valid/invalid/pasted-ARGB HEX,
+  cancel, draft-only accept and actual Activity recreation.
+- Device palette_document: legacy/v2 roundtrip, library CRUD/reopen/order/ID,
+  one-time migration, I/O failure, interrupted AtomicFile recovery, corruption,
+  additive/repeated/conflicting imports and invalid-import no-write.
+- Integration: MainActivity migration with injected cache repository; actual
+  Activity backup-result handlers and ContentResolver file streams, explicit
+  import Cancel/Continue through own accessibility window. Tests never write
+  the real palette-library file, local preferences or remote settings.
+- Navigation and both old/new backup action availability passed.
+- Existing logo and lockscreen software tests passed after editor integration.
+- Stable actual UI screenshot examined at /tmp/opencode/color-editor-spectrum.png.
+- Mutation of source-count validation failed host test as expected; restored
+  correct source and reran all host tests.
+
+One editor test initially crashed because it reopened a second dialog before
+the posted dismissal of the first. The test now awaits UI idle between separate
+dialog actions and propagates main-thread assertion errors to instrumentation.
+It still performs real recreation; the complete scenario passes.
+
+Current rollback/evidence (private; do not publish):
+releases/before-collection-backup-20261116-001855/
+Earlier intermediate rollback/evidence:
+releases/before-palette-library-20261116-000024/
+releases/before-library-ui-20261116-000330/
+releases/before-color-editor-20261116-000830/
+New backups include app files as well as shared_prefs. No archive was restored.
+After final tests: private files/preferences/remote identical to the fresh
+pre-install state; all 71 resource colors, exact theme JSON and night mode
+unchanged in both profiles 0/11. Installed APK checksum matches local output.
+
+Open gates, NOT claimed complete:
+- Native role generation and reliable production independent-triple apply,
+  startup palette drift root cause, other Monet styles and complete role set.
+- Triple editor/current-triple shortcuts, final Home/collection grid/tabs and
+  four fixed nonpersonal previews.
+- Large-font/TalkBack spoken testing, light-theme/editor polish matrix,
+  third-party SAF providers and confirmation recovery after process death.
+- A full unified backup of active/draft/collection; old settings export and
+  collection export are currently separate.
+- Full tasks 06/07/12/13/14/17 and earlier stage-A gates remain open.
+No commit/push; broad pre-existing untracked work and private evidence left intact.
