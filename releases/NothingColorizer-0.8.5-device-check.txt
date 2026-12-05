@@ -1,0 +1,31 @@
+2026-12-05 — Nothing A001, owner profile, installed 0.8.5 / versionCode 30.
+Status: test build. Pedometer figure verified in pixels on the unlocked home screen.
+
+Pedometer walking figure — fixed. Root cause found by hooking ImageView.onDraw for
+com.nothing.hearthstone:id/n_dot_human: the view draws with getDrawable() == null, so the
+animation-list is its *background*, not its image. Every earlier attempt tinted the wrong
+object, which is why the figure stayed the stock warm white while the date, weather and
+clock widgets were already accent.
+
+tintFrameGlyph (WidgetViews, called from the draw path of the view and from cardhost
+onLayout) now filters the image drawable, the background, layer children and every frame
+of an animation list with PorterDuffColorFilter(SRC_IN) at the widget accent. Frames are
+re-inflated on updates, and a frame without a filter is filtered again on the next draw.
+
+Measured on the device, home screen, 20:36 (screencap pixels):
+  date widget "5"        #ffdcc5
+  pedometer figure dots  #ffdcc5   (was #feeee4)
+  notification dot       #ff8383   (owner's own choice in the app; no longer the stock
+                                   green #e4e6ae)
+So the figure now matches the calendar and weather widgets exactly.
+
+Also still true from 0.8.2-0.8.4: battery glyph #ffdcc5 (palette replaced in
+updateColorProfile), Bluetooth container #e5c6b1 on a #ffdcc5 tile, volume slider fill
+takes the tile accent shade.
+
+Open: the lockscreen padlock group is present but the glyph still renders white
+(LockIcon constructor + updateColor do not drive it). Not verified: expanded volume
+drawer, light theme, long-run cost.
+
+Build/tests: assembleDebug, assembleDebugAndroidTest, lintDebug passed; 16 host Java
+suites and 18 Python tests passed.

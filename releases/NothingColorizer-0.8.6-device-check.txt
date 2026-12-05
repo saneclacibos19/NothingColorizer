@@ -1,0 +1,22 @@
+2026-12-05 — Nothing A001, owner profile, installed 0.8.6 / versionCode 31.
+Status: test build, renamed to Nothing Colorizer.
+
+Changes in 0.8.6:
+  - Application label renamed from "Nothing Accent Icons" to "Nothing Colorizer";
+    package id dev.astra.nothingaccenticons unchanged, so updates install over 0.8.5.
+  - New panel "Общая окраска -> Все элементы сразу" at the top of the Elements screen:
+    one colour (accent or own HEX, HSV editor with a saturation slider) for every element
+    that still follows the global mode. Rows with their own colour keep it. The key is
+    `global`, already validated by SettingsDocument and already routed to both processes
+    by ApplyTargets.changed.
+  - Host suite extended: a global HEX must reach every ColorSettings.Group.
+
+Verified: assembleDebug, assembleDebugAndroidTest and lintDebug pass; 16 host Java suites
+and 18 Python tests pass; installed on the phone as 0.8.6 with label "Nothing Colorizer";
+no crash in logcat after install.
+
+Not verified: the new panel was not photographed - the phone stayed locked right after the
+install (mWakefulness=Dozing, PIN unavailable), so the row's layout on screen is unchecked;
+its colour semantics are covered by the host test. Battery, widgets, dots and the pedometer
+figure keep the measurements from 0.8.5 (releases/NothingColorizer-0.8.5-device-check.txt
+was written before the rename as NothingAccentIcons-0.8.5-device-check.txt).
