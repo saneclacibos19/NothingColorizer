@@ -36,8 +36,10 @@ final class LockscreenDateTint {
                     int original = (int) nativeColor.invoke(chain.getThisObject());
                     for (ColorSettings.Group group : new ColorSettings.Group[]{ColorSettings.Group.LOCK_DATE, ColorSettings.Group.LOCK_ALARM}) {
                         if (!TintSettings.enabled(group)) continue;
-                        int light = TintSettings.color(group, AccentColors.resolve(items.getContext(), android.R.color.system_accent1_100));
-                        int dark = TintSettings.color(group, AccentColors.resolve(items.getContext(), android.R.color.system_accent1_700));
+                        int light = TintSettings.color(group, AccentColors.resolve(items.getContext(),
+                                android.R.color.system_accent1_100), android.R.color.system_accent1_100);
+                        int dark = TintSettings.color(group, AccentColors.resolve(items.getContext(),
+                                android.R.color.system_accent1_700), android.R.color.system_accent1_700);
                         boolean alarm = group == ColorSettings.Group.LOCK_ALARM;
                         int count = apply(items, original, light, dark, alarm ? ALARM : DATE);
                         if (count > 0 && (alarm ? reportedAlarm : reported).compareAndSet(false, true)) {

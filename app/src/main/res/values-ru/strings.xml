@@ -12,6 +12,20 @@
     <string name="error_prefix">Ошибка: %1$s</string>
     <string name="error_no_connection">Нет связи с Vector. Включите модуль и откройте приложение заново.</string>
 
+    <!-- Коллекции -->
+    <string name="title_collection">Новая коллекция</string>
+    <string name="section_collections">Коллекции</string>
+    <string name="hint_collections_empty">Здесь появятся ваши коллекции. Каждая хранит полный набор цветов элементов.</string>
+    <string name="hint_collection_edit">Настройте цвета как обычно. Сохранение запомнит коллекцию, загрузка потом подставит её в черновик.</string>
+    <string name="collection_create">Создать свою коллекцию</string>
+    <string name="collection_save">Сохранить коллекцию</string>
+    <string name="collection_saved">Коллекция сохранена: %1$s</string>
+    <string name="collection_name_hint">Название коллекции</string>
+    <string name="collection_name_required">Введите название коллекции</string>
+    <string name="collection_delete">Удалить коллекцию %1$s</string>
+    <string name="collection_delete_confirm">Удалить коллекцию «%1$s»?</string>
+    <string name="collection_deleted">Коллекция удалена: %1$s</string>
+
     <!-- Экран «Элементы» -->
     <string name="title_elements">Элементы</string>
     <string name="save_apply">Сохранить и применить</string>
@@ -28,6 +42,14 @@
     <string name="mode_accent">Акцент Iconify / системы</string>
     <string name="mode_stock">Не перекрашивать</string>
     <string name="mode_custom">Свой цвет · %1$s</string>
+
+    <!-- Семейства темы, которым может следовать элемент -->
+    <string name="mode_theme">Выбор цвета из темы</string>
+    <string name="theme_primary">Первичный</string>
+    <string name="theme_secondary">Вторичный</string>
+    <string name="theme_tertiary">Третичный</string>
+    <string name="theme_neutral1">Нейтральный 1</string>
+    <string name="theme_neutral2">Нейтральный 2</string>
 
     <string name="choice_own">Свой цвет</string>
     <string name="choice_dots">Яркость точек</string>
@@ -47,31 +69,27 @@
     <string name="to_draft">В черновик</string>
 
     <!-- Настройки -->
+    <string name="settings_hint">Коллекции живут на экране «Элементы», над общей окраской.</string>
+    <string name="settings_reset_hint">Акцент для всех элементов и обычная точечная шкала.</string>
+    <string name="settings_export_hint">Текущие настройки элементов и все коллекции в один файл.</string>
+    <string name="settings_import_hint">Вернуть настройки в черновик, коллекции добавятся.</string>
     <string name="settings_title">Настройки</string>
-    <string name="settings_save_preset">Сохранить пресет элементов</string>
-    <string name="settings_load_preset">Загрузить пресет элементов</string>
-    <string name="settings_export">Экспортировать настройки</string>
-    <string name="settings_import">Импортировать настройки</string>
-    <string name="settings_export_collection">Экспортировать коллекцию</string>
-    <string name="settings_import_collection">Импортировать коллекцию</string>
+    <string name="settings_export">Экспорт</string>
+    <string name="settings_import">Импорт</string>
     <string name="settings_reset">Сбросить настройки элементов</string>
     <string name="settings_reset_confirm">Вернуть всем элементам акцент Iconify и сбросить точечную шкалу?</string>
     <string name="draft_reset">Черновик сброшен. Нажмите «Сохранить и применить».</string>
 
-    <string name="preset_name_hint">Название пресета</string>
-    <string name="preset_name_required">Введите название пресета</string>
-    <string name="preset_saved">Пресет сохранён: %1$s</string>
-    <string name="preset_none">Сохранённых пресетов нет.</string>
-    <string name="preset_pick">Выберите пресет для черновика.</string>
     <string name="draft_updated">Черновик обновлён. Нажмите «Сохранить и применить».</string>
 
     <string name="export_done">Резервная копия экспортирована.</string>
     <string name="file_unavailable">Файл недоступен</string>
     <string name="file_too_large">Файл слишком большой</string>
-    <string name="import_settings_done">Настройки импортированы в черновик, цвета не изменены.</string>
     <string name="import_collection_confirm">Добавить варианты в коллекцию, сохранив существующие?</string>
     <string name="collection_imported">Коллекция импортирована, цвета не изменены.</string>
     <string name="collection_confirm_pending">Подтвердите импорт коллекции.</string>
+    <string name="import_backup_confirm">Импортировать резервную копию? Черновик будет заменён, коллекции добавятся к существующим.</string>
+    <string name="backup_imported">Импортировано. Настройки в черновике, коллекций добавлено: %1$d.</string>
 
     <string name="saved_no_changes">Настройки сохранены. Новых изменений для применения нет.</string>
     <string name="saved_target">Настройки сохранены. %1$s обновятся автоматически.</string>

@@ -24,12 +24,14 @@ final class FolderCoverTint {
                         Drawable icon = view.getCompoundDrawables()[1];
                         if (icon != null) {
                             icon.mutate().setTint(TintSettings.color(ColorSettings.Group.FOLDERS,
-                                    TintSettings.launcherForeground(view.getContext().getColor(android.R.color.system_accent1_100))));
+                                    TintSettings.launcherForeground(view.getContext().getColor(android.R.color.system_accent1_100)),
+                                    android.R.color.system_accent1_100));
                         }
                     } else if (TintSettings.enabled(ColorSettings.Group.EMOJI)
                             && ForegroundTint.isFolderCoverText(coverValue, view.length() > 0)) {
                         view.setTextColor(TintSettings.color(ColorSettings.Group.EMOJI,
-                                TintSettings.launcherForeground(view.getContext().getColor(android.R.color.system_accent1_100))));
+                                TintSettings.launcherForeground(view.getContext().getColor(android.R.color.system_accent1_100)),
+                                android.R.color.system_accent1_100));
                     }
                     return result;
                 });

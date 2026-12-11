@@ -13,15 +13,15 @@ final class SettingsDocument {
     }
 
     static Map<String, String> decode(String text) throws Exception {
-        if (text.length() > 32768) throw new IllegalArgumentException("Файл настроек слишком большой");
+        if (text.length() > 32768) throw new IllegalArgumentException(Messages.get("settings_too_large"));
         JSONObject root = new JSONObject(text);
-        if (root.getInt("version") != 1) throw new IllegalArgumentException("Неизвестная версия настроек");
+        if (root.getInt("version") != 1) throw new IllegalArgumentException(Messages.get("settings_version"));
         JSONObject settings = root.getJSONObject("settings");
         Map<String, String> values = new HashMap<>();
         var keys = settings.keys();
         while (keys.hasNext()) {
             String key = keys.next();
-            if (!(settings.get(key) instanceof String)) throw new IllegalArgumentException("Ожидалась строка: " + key);
+            if (!(settings.get(key) instanceof String)) throw new IllegalArgumentException(Messages.get("settings_string", key));
             values.put(key, settings.getString(key));
         }
         validate(values);
@@ -34,14 +34,14 @@ final class SettingsDocument {
         for (WidgetKinds.Kind kind : WidgetKinds.Kind.values()) allowed.add(kind.key);
         allowed.add(PointsColors.BRIGHTNESS);
         allowed.add(PointsColors.VISIBILITY);
-        if (!allowed.containsAll(values.keySet())) throw new IllegalArgumentException("Неизвестные поля настроек");
+        if (!allowed.containsAll(values.keySet())) throw new IllegalArgumentException(Messages.get("settings_unknown"));
         if (!Set.of("true", "false").contains(values.getOrDefault("enabled", "true"))) {
-            throw new IllegalArgumentException("Неверное значение общего выключателя");
+            throw new IllegalArgumentException(Messages.get("settings_master"));
         }
         ColorSettings.from(values);
         ColorSettings.parseColor(values.getOrDefault("seed", "#d3ee83"));
         if (!Set.of(PaletteController.STYLES).contains(values.getOrDefault("style", "TONAL_SPOT"))) {
-            throw new IllegalArgumentException("Неизвестный Monet style");
+            throw new IllegalArgumentException(Messages.get("settings_style"));
         }
         PaletteCommands.parseOverrides(values.getOrDefault("overrides", ""));
     }

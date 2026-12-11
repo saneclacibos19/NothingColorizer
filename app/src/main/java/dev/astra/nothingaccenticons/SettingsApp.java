@@ -63,7 +63,7 @@ public final class SettingsApp extends Application {
         });
     }
 
-    /** Read-only UI queries share the I/O queue but must not drop when an apply is busy. */
+    /** UI queries and app-private files share the I/O queue but must not drop when an apply is busy. */
     <T> void query(Callable<T> action, java.util.function.Consumer<T> success,
                    java.util.function.Consumer<Exception> failure) {
         worker.execute(() -> {

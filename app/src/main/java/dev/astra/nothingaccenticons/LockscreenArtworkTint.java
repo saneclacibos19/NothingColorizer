@@ -32,7 +32,7 @@ final class LockscreenArtworkTint {
             int shade = state.darkText(view)
                     ? android.R.color.system_accent1_700 : android.R.color.system_accent1_100;
             int color = TintSettings.color(ColorSettings.Group.LOCK_CLOCK,
-                    AccentColors.resolve(view.getResources(), shade, null));
+                    AccentColors.resolve(view.getResources(), shade, null), shade);
             Paint paint = paints.computeIfAbsent(view, ignored -> new LastColorValue<>(LockscreenDraw::paint)).get(color);
             Object result = LockscreenDraw.draw((Canvas) chain.getArg(0),
                     new RectF(0, 0, view.getWidth(), view.getHeight()), paint, chain::proceed);
@@ -75,7 +75,8 @@ final class LockscreenArtworkTint {
                             || !(stateList.get(view) instanceof Drawable root) || root.getCurrent() != drawable) {
                         return chain.proceed();
                     }
-                    int color = TintSettings.color(group, AccentColors.resolve(view.getContext(), android.R.color.system_accent1_100));
+                    int color = TintSettings.color(group, AccentColors.resolve(view.getContext(),
+                            android.R.color.system_accent1_100), android.R.color.system_accent1_100);
                     Object result = LockscreenDraw.draw((Canvas) chain.getArg(0), new RectF(drawable.getBounds()),
                             target.paint().get(color), chain::proceed);
                     if (reported.compareAndSet(false, true)) module.log(Log.INFO, "NothingAccentIcons", "Fingerprint ring drawn with accent");
@@ -110,7 +111,8 @@ final class LockscreenArtworkTint {
                 Object result = chain.proceed();
                 Object view = chain.getThisObject();
                 if (scanning.get(view) instanceof View dots && (keyguard.getBoolean(view) || dozing.getBoolean(view))) {
-                    int color = TintSettings.color(group, AccentColors.resolve(dots.getContext(), android.R.color.system_accent1_100));
+                    int color = TintSettings.color(group, AccentColors.resolve(dots.getContext(),
+                            android.R.color.system_accent1_100), android.R.color.system_accent1_100);
                     add.invoke(dots, paths, property, create.newInstance(
                             new android.graphics.PorterDuffColorFilter(color, android.graphics.PorterDuff.Mode.SRC_IN)));
                 }

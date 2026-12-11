@@ -45,6 +45,25 @@ public final class ColorSettingsTest {
         check(widgets.widgetColor(WidgetKinds.Kind.WEATHER, 7, 9) == 0xffaabbcc, "Weather has its own color");
         check(widgets.widgetColor(WidgetKinds.Kind.CLOCKS, 7, 9) == 7, "Clocks can follow live system accent");
         check(widgets.widgetColor(WidgetKinds.Kind.FITNESS, 7, 9) == 0xff445566, "Old widget settings remain compatible");
+        // Theme roles: a row follows a colour family; the Android side resolves its tone.
+        ColorSettings themed = ColorSettings.from(Map.of("global", "theme:secondary", "battery", "theme:neutral1",
+                "widget_clocks", "theme:tertiary"));
+        for (ColorSettings.Group group : ColorSettings.Group.values()) {
+            check(themed.role(group) == (group == ColorSettings.Group.BATTERY
+                    ? ColorSettings.ThemeRole.NEUTRAL1 : ColorSettings.ThemeRole.SECONDARY),
+                    "Global role reaches inheriting rows: " + group);
+        }
+        check(themed.color(ColorSettings.Group.ICONS, 7) == 7, "A role keeps the live accent for tone resolution");
+        check(themed.widgetRole(WidgetKinds.Kind.CLOCKS) == ColorSettings.ThemeRole.TERTIARY, "Widget role wins");
+        check(themed.widgetColor(WidgetKinds.Kind.CLOCKS, 7, 9) == 7, "Widget role keeps the live accent");
+        check(themed.widgetRole(WidgetKinds.Kind.WEATHER) == ColorSettings.ThemeRole.SECONDARY,
+                "Unset widget kinds inherit the global role");
+        check(ColorSettings.ThemeRole.of("theme:primary") == ColorSettings.ThemeRole.PRIMARY
+                && ColorSettings.ThemeRole.of("accent") == null, "Only theme tokens name a role");
+        try { ColorSettings.from(Map.of("icons", "theme:bogus")); throw new AssertionError("Unknown role"); }
+        catch (IllegalArgumentException expected) { }
+        try { ColorSettings.from(Map.of("global", "theme:")); throw new AssertionError("Empty role"); }
+        catch (IllegalArgumentException expected) { }
         ColorSettings calendar = ColorSettings.from(Map.of("widget_calendar", "accent"));
         check(calendar.widgetColor(WidgetKinds.Kind.CALENDAR, 0xffffdad9, 0xff524343) == 0xff524343,
                 "Day calendar uses the launcher foreground, not the pale night accent");

@@ -25,33 +25,33 @@ record PaletteDocument(Map<String, String> settings, PaletteSource source) {
                 .put("settings", new JSONObject(document.settings))
                 .put("source", new JSONObject().put("kind", document.source.isTriple() ? "triple" : "single")
                         .put("colors", colors)).toString(2);
-        if (text.length() > 32768) throw new IllegalArgumentException("Файл палитры слишком большой");
+        if (text.length() > 32768) throw new IllegalArgumentException(Messages.get("palette_too_large"));
         return text;
     }
 
     static PaletteDocument decode(String text) throws Exception {
-        if (text.length() > 32768) throw new IllegalArgumentException("Файл палитры слишком большой");
+        if (text.length() > 32768) throw new IllegalArgumentException(Messages.get("palette_too_large"));
         JSONObject root = new JSONObject(text);
         Object version = root.get("version");
-        if (!(version instanceof Integer)) throw new IllegalArgumentException("Версия палитры должна быть целым числом");
+        if (!(version instanceof Integer)) throw new IllegalArgumentException(Messages.get("palette_version_int"));
         if ((int) version == 1) {
             Map<String, String> settings = SettingsDocument.decode(text);
             return new PaletteDocument(settings, new PaletteSource(java.util.List.of(
                     ColorSettings.parseColor(settings.getOrDefault("seed", "#d3ee83")))));
         }
-        if ((int) version != 2) throw new IllegalArgumentException("Неизвестная версия палитры");
+        if ((int) version != 2) throw new IllegalArgumentException(Messages.get("palette_version"));
         requireKeys(root, Set.of("version", "settings", "source"));
         JSONObject source = root.getJSONObject("source");
         requireKeys(source, Set.of("kind", "colors"));
         Object kind = source.get("kind");
-        if (!Set.of("single", "triple").contains(kind)) throw new IllegalArgumentException("Неизвестный тип палитры");
+        if (!Set.of("single", "triple").contains(kind)) throw new IllegalArgumentException(Messages.get("palette_kind"));
         JSONArray colors = source.getJSONArray("colors");
-        if (colors.length() != (kind.equals("single") ? 1 : 3)) throw new IllegalArgumentException("Неверное число цветов");
+        if (colors.length() != (kind.equals("single") ? 1 : 3)) throw new IllegalArgumentException(Messages.get("palette_colors"));
         var values = new ArrayList<Integer>();
         for (int index = 0; index < colors.length(); index++) {
             Object value = colors.get(index);
             if (!(value instanceof String hex) || !hex.matches("#[0-9a-fA-F]{6}")) {
-                throw new IllegalArgumentException("Ожидался непрозрачный HEX #RRGGBB");
+                throw new IllegalArgumentException(Messages.get("palette_hex"));
             }
             values.add(ColorSettings.parseColor(hex));
         }
@@ -61,8 +61,8 @@ record PaletteDocument(Map<String, String> settings, PaletteSource source) {
     }
 
     private static void requireKeys(JSONObject object, Set<String> allowed) {
-        if (object.length() != allowed.size()) throw new IllegalArgumentException("Неверные поля палитры");
+        if (object.length() != allowed.size()) throw new IllegalArgumentException(Messages.get("palette_fields"));
         var keys = object.keys();
-        while (keys.hasNext()) if (!allowed.contains(keys.next())) throw new IllegalArgumentException("Неизвестные поля палитры");
+        while (keys.hasNext()) if (!allowed.contains(keys.next())) throw new IllegalArgumentException(Messages.get("palette_unknown"));
     }
 }

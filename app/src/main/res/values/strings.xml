@@ -12,6 +12,20 @@
     <string name="error_prefix">Error: %1$s</string>
     <string name="error_no_connection">No connection to Vector. Enable the module and reopen the app.</string>
 
+    <!-- Collections -->
+    <string name="title_collection">New collection</string>
+    <string name="section_collections">Collections</string>
+    <string name="hint_collections_empty">Your collections appear here. Each one stores a complete set of element colours.</string>
+    <string name="hint_collection_edit">Set the colours as usual. Saving stores the collection; loading it later fills the draft.</string>
+    <string name="collection_create">Create a collection</string>
+    <string name="collection_save">Save collection</string>
+    <string name="collection_saved">Collection saved: %1$s</string>
+    <string name="collection_name_hint">Collection name</string>
+    <string name="collection_name_required">Enter a collection name</string>
+    <string name="collection_delete">Delete collection %1$s</string>
+    <string name="collection_delete_confirm">Delete the collection “%1$s”?</string>
+    <string name="collection_deleted">Collection deleted: %1$s</string>
+
     <!-- Elements screen -->
     <string name="title_elements">Elements</string>
     <string name="save_apply">Save and apply</string>
@@ -28,6 +42,14 @@
     <string name="mode_accent">Iconify / system accent</string>
     <string name="mode_stock">Leave stock</string>
     <string name="mode_custom">Own colour · %1$s</string>
+
+    <!-- Theme families an element can follow -->
+    <string name="mode_theme">Choose a theme colour</string>
+    <string name="theme_primary">Primary</string>
+    <string name="theme_secondary">Secondary</string>
+    <string name="theme_tertiary">Tertiary</string>
+    <string name="theme_neutral1">Neutral 1</string>
+    <string name="theme_neutral2">Neutral 2</string>
 
     <string name="choice_own">Own colour</string>
     <string name="choice_dots">Dot scale</string>
@@ -47,31 +69,27 @@
     <string name="to_draft">To draft</string>
 
     <!-- Settings sheet -->
+    <string name="settings_hint">Collections live on the Elements screen, above the global colour.</string>
+    <string name="settings_reset_hint">Accent for every element and a normal dot scale.</string>
+    <string name="settings_export_hint">Current element settings and every collection in one file.</string>
+    <string name="settings_import_hint">Restore the settings into the draft; collections are added.</string>
     <string name="settings_title">Settings</string>
-    <string name="settings_save_preset">Save element preset</string>
-    <string name="settings_load_preset">Load element preset</string>
-    <string name="settings_export">Export settings</string>
-    <string name="settings_import">Import settings</string>
-    <string name="settings_export_collection">Export collection</string>
-    <string name="settings_import_collection">Import collection</string>
+    <string name="settings_export">Export</string>
+    <string name="settings_import">Import</string>
     <string name="settings_reset">Reset element settings</string>
     <string name="settings_reset_confirm">Restore the Iconify accent for every element and reset the dot scale?</string>
     <string name="draft_reset">Draft reset. Press “Save and apply”.</string>
 
-    <string name="preset_name_hint">Preset name</string>
-    <string name="preset_name_required">Enter a preset name</string>
-    <string name="preset_saved">Preset saved: %1$s</string>
-    <string name="preset_none">No saved presets yet.</string>
-    <string name="preset_pick">Pick a preset to load into the draft.</string>
     <string name="draft_updated">Draft updated. Press “Save and apply”.</string>
 
     <string name="export_done">Backup exported.</string>
     <string name="file_unavailable">The file is not accessible</string>
     <string name="file_too_large">The file is too large</string>
-    <string name="import_settings_done">Settings loaded into the draft; nothing was applied.</string>
     <string name="import_collection_confirm">Add these variants to the collection and keep the existing ones?</string>
     <string name="collection_imported">Collection imported; nothing was applied.</string>
     <string name="collection_confirm_pending">Confirm the collection import.</string>
+    <string name="import_backup_confirm">Import the backup? The draft will be replaced, collections are added to the existing ones.</string>
+    <string name="backup_imported">Imported: settings are in the draft, collections added: %1$d.</string>
 
     <string name="saved_no_changes">Settings saved. Nothing new to apply.</string>
     <string name="saved_target">Settings saved. %1$s will update automatically.</string>

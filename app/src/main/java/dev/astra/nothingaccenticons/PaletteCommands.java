@@ -5,16 +5,16 @@ import java.util.Map;
 
 final class PaletteCommands {
     static Map<String, Integer> parseOverrides(String text) {
-        if (text.length() > 6000) throw new IllegalArgumentException("Слишком много оттенков");
+        if (text.length() > 6000) throw new IllegalArgumentException(Messages.get("shade_too_many"));
         Map<String, Integer> result = new LinkedHashMap<>();
         for (String line : text.split("\\R")) {
             if (line.isBlank()) continue;
             String[] parts = line.trim().split("=", -1);
             if (parts.length != 2 || !parts[0].matches("(?:accent[123]|neutral[12])_(?:0|10|50|100|200|300|400|500|600|700|800|900|1000)")) {
-                throw new IllegalArgumentException("Оттенок: accent1_100=#RRGGBB (accent1/2/3, neutral1/2)");
+                throw new IllegalArgumentException(Messages.get("shade_format"));
             }
             if (result.put(parts[0], ColorSettings.parseColor(parts[1])) != null) {
-                throw new IllegalArgumentException("Повторный оттенок: " + parts[0]);
+                throw new IllegalArgumentException(Messages.get("shade_duplicate", parts[0]));
             }
         }
         return result;

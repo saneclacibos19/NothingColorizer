@@ -247,8 +247,10 @@ final class WidgetViews {
             if (!scope.enabled(view)) return chain.proceed();
             if (points != null && scope.kind(view) == WidgetKinds.Kind.SCREEN_TIME) {
                 // Do not enter generic Paint hooks: they would recolor or retain adjusted colors.
-                return points.draw(view, accent(view), TintSettings.pointsBrightness(),
+                Object result = points.draw(view, accent(view), TintSettings.pointsBrightness(),
                         TintSettings.pointsVisibility(), chain::proceed);
+                reportGraphic(viewName(view), "screen time dots");
+                return result;
             }
             if (view instanceof ImageView && !WidgetTint.isForegroundField(viewName(view))) return chain.proceed();
             try { apply(view); }

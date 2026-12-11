@@ -22,7 +22,8 @@ final class LockPadlockTint {
                 if (chain.getThisObject() instanceof ImageView icon) {
                     icon.setImageTintList(ColorStateList.valueOf(TintSettings.color(
                             ColorSettings.Group.LOCK_PADLOCK,
-                            AccentColors.resolve(icon.getContext(), android.R.color.system_accent1_100))));
+                            AccentColors.resolve(icon.getContext(), android.R.color.system_accent1_100),
+                            android.R.color.system_accent1_100)));
                 }
                 return result;
             });
@@ -32,7 +33,8 @@ final class LockPadlockTint {
         module.hook(updateColor).setExceptionMode(ExceptionMode.PROTECTIVE).intercept(chain -> {
             View padlock = (View) chain.getThisObject();
             int accent = TintSettings.color(ColorSettings.Group.LOCK_PADLOCK,
-                    AccentColors.resolve(padlock.getContext(), android.R.color.system_accent1_100));
+                    AccentColors.resolve(padlock.getContext(), android.R.color.system_accent1_100),
+                    android.R.color.system_accent1_100);
             Object result = chain.proceed(new Object[]{accent});
             // Both the locked and the unlocked glyph are drawn from animated drawables.
             if (padlock instanceof ImageView icon) icon.setImageTintList(ColorStateList.valueOf(accent));

@@ -36,6 +36,11 @@ public final class WidgetTintTest {
         check(!WidgetTint.isLightNeutral(0xffffdcc5), "Never treat the accent itself as a stock white");
         // Iconify themes that tint the system white warm resolve it to about #feeee4.
         check(WidgetTint.isLightNeutral(0xfffeeee4), "Recognize the warm theme white");
+        // The themed Tokyo Night build resolves the neutral tone to a blue-tinted off-white;
+        // dot-matrix widgets were left uncoloured while the 32 bound rejected it.
+        check(WidgetTint.isLightNeutral(0xffd6ddf8), "Recognize the cooled theme white");
+        check(WidgetTint.shouldTint(widgets + "battery_device_primary_color", 0xffd6ddf8),
+                "Tint the battery dot matrix on a cooled theme");
         check(WidgetTint.isLightNeutral(0xffffeee4), "Recognize the warm volume white");
         check(WidgetTint.shouldTint(widgets + "date_date_text_color", 0xfffeeee4),
                 "Tint the date widget on a warm theme");

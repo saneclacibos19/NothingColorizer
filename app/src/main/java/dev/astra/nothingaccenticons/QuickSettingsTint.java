@@ -22,7 +22,8 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 final class QuickSettingsTint {
     private static final String TAG = "NothingAccentIcons";
-    private static final String PREFIX = "com.android.systemui:color/";
+    private static final String SYSTEM_UI = "com.android.systemui";
+    private static final String PREFIX = SYSTEM_UI + ":color/";
     // Each surface takes the accent shade that matches its stock neutral shade.
     private static final Map<String, Integer> SURFACES = Map.ofEntries(
             Map.entry("qs_tile_active_background_color", android.R.color.system_accent1_100),
@@ -35,7 +36,8 @@ final class QuickSettingsTint {
             Map.entry("bluetooth_page_nothing_device_background_color", android.R.color.system_accent1_100),
             Map.entry("bluetooth_page_icon_container_open_color", android.R.color.system_accent1_100),
             Map.entry("status_bar_clock_color", android.R.color.system_accent1_100),
-            Map.entry("qs_status_bar_icon_color", android.R.color.system_accent1_100));
+            Map.entry("qs_status_bar_icon_color", android.R.color.system_accent1_100),
+            Map.entry("qs_footer_button_color", android.R.color.system_accent1_100));
 
     // Solid icons inside these containers invert against the accent, so the container is a
     // darker tone of the accent instead of the accent itself.
@@ -49,33 +51,43 @@ final class QuickSettingsTint {
 
     static void install(XposedModule module, ClassLoader loader) throws ReflectiveOperationException {
         QuickSettingsTint tint = new QuickSettingsTint(module);
+        // A themed palette can resolve a whitelisted surface to a tinted colour such as #c0caf5,
+        // which is not a "light neutral"; the resource id decides, not the colour.
         module.hook(Resources.class.getDeclaredMethod("getColor", int.class, Resources.Theme.class))
                 .setExceptionMode(ExceptionMode.PROTECTIVE).intercept(chain -> {
                     int color = (int) chain.proceed();
-                    return WidgetTint.isLightNeutral(color) ? tint.tint((Resources) chain.getThisObject(),
-                            (int) chain.getArg(0), color, (Resources.Theme) chain.getArg(1)) : color;
+                    Resources resources = (Resources) chain.getThisObject();
+                    int id = (int) chain.getArg(0);
+                    return tint.surface(resources, id) || WidgetTint.isLightNeutral(color)
+                            ? tint.tint(resources, id, color, (Resources.Theme) chain.getArg(1)) : color;
                 });
         module.hook(Resources.class.getDeclaredMethod("getColorStateList", int.class, Resources.Theme.class))
                 .setExceptionMode(ExceptionMode.PROTECTIVE).intercept(chain -> {
                     ColorStateList colors = (ColorStateList) chain.proceed();
-                    return tint.tint((Resources) chain.getThisObject(), (int) chain.getArg(0), colors,
-                            (Resources.Theme) chain.getArg(1));
+                    Resources resources = (Resources) chain.getThisObject();
+                    int id = (int) chain.getArg(0);
+                    return tint.tint(resources, id, colors, (Resources.Theme) chain.getArg(1));
                 });
         module.hook(TypedArray.class.getDeclaredMethod("getColor", int.class, int.class))
                 .setExceptionMode(ExceptionMode.PROTECTIVE).intercept(chain -> {
                     int color = (int) chain.proceed();
-                    if (!WidgetTint.isLightNeutral(color)) return color;
                     TypedArray array = (TypedArray) chain.getThisObject();
-                    return tint.tint(array.getResources(), array.getResourceId((int) chain.getArg(0), 0), color, null);
+                    Resources resources = array.getResources();
+                    int id = array.getResourceId((int) chain.getArg(0), 0);
+                    return tint.surface(resources, id) || WidgetTint.isLightNeutral(color)
+                            ? tint.tint(resources, id, color, null) : color;
                 });
         module.hook(TypedArray.class.getDeclaredMethod("getColorStateList", int.class))
                 .setExceptionMode(ExceptionMode.PROTECTIVE).intercept(chain -> {
                     ColorStateList colors = (ColorStateList) chain.proceed();
-                    if (colors == null || colors.isStateful() || !WidgetTint.isLightNeutral(colors.getDefaultColor())) {
+                    if (colors == null || colors.isStateful()) return colors;
+                    TypedArray array = (TypedArray) chain.getThisObject();
+                    Resources resources = array.getResources();
+                    int id = array.getResourceId((int) chain.getArg(0), 0);
+                    if (!tint.surface(resources, id) && !WidgetTint.isLightNeutral(colors.getDefaultColor())) {
                         return colors;
                     }
-                    TypedArray array = (TypedArray) chain.getThisObject();
-                    return tint.tint(array.getResources(), array.getResourceId((int) chain.getArg(0), 0), colors, null);
+                    return tint.tint(resources, id, colors, null);
                 });
         if (TintSettings.enabled(ColorSettings.Group.BRIGHTNESS)) tint.hookBrightness(loader);
         if (TintSettings.enabled(ColorSettings.Group.VOLUME)) tint.hookVolume(loader);
@@ -121,7 +133,8 @@ final class QuickSettingsTint {
                         int stock = inactive.getInt(chain.getThisObject());
                         int current = colors == null ? stock : colors.getDefaultColor();
                         int accent = TintSettings.color(ColorSettings.Group.VOLUME,
-                                AccentColors.resolve(icon.getContext(), android.R.color.system_accent1_100));
+                                AccentColors.resolve(icon.getContext(), android.R.color.system_accent1_100),
+                                android.R.color.system_accent1_100);
                         int tinted = VolumeColors.rowIcon(current, stock, accent,
                                 expanded.getBoolean(chain.getThisObject()), (boolean) chain.getArg(1), seekbar.isEnabled());
                         if (current != tinted) icon.setImageTintList(ColorStateList.valueOf(tinted));
@@ -139,7 +152,8 @@ final class QuickSettingsTint {
                     if (selected.get(chain.getThisObject()) instanceof View view) {
                         tintVolumeShape(view.getBackground(), view.getContext(), "volume ringer selection");
                         int accent = TintSettings.color(ColorSettings.Group.VOLUME,
-                                AccentColors.resolve(view.getContext(), android.R.color.system_accent1_100));
+                                AccentColors.resolve(view.getContext(), android.R.color.system_accent1_100),
+                                android.R.color.system_accent1_100);
                         tintVolumeIcon(selectedIcon.get(chain.getThisObject()), accent);
                         tintVolumeIcon(ringerIcon.get(chain.getThisObject()), accent);
                         tintVolumeIcon(captionsIcon.get(chain.getThisObject()), accent);
@@ -159,10 +173,12 @@ final class QuickSettingsTint {
     }
 
     private void tintVolumeShape(Object drawable, android.content.Context context, String name) {
-        if (drawable instanceof GradientDrawable fill && fill.getColor() != null
-                && WidgetTint.isLightNeutral(fill.getColor().getDefaultColor())) {
+        // The fill is this element's own surface; a themed palette can make it #c0caf5, which is
+        // not a "light neutral", so the colour is not tested here.
+        if (drawable instanceof GradientDrawable fill && fill.getColor() != null) {
             int accent = TintSettings.color(ColorSettings.Group.VOLUME,
-                    AccentColors.resolve(context, android.R.color.system_accent1_100));
+                    AccentColors.resolve(context, android.R.color.system_accent1_100),
+                    android.R.color.system_accent1_100);
             ((GradientDrawable) fill.mutate()).setColor(WidgetTint.apply(fill.getColor().getDefaultColor(), accent));
             report(name);
         }
@@ -180,10 +196,10 @@ final class QuickSettingsTint {
             Object result = chain.proceed();
             if (!(layers.get(chain.getThisObject()) instanceof LayerDrawable stack)) return result;
             int accent = TintSettings.color(ColorSettings.Group.BRIGHTNESS,
-                    AccentColors.resolve(((View) chain.getThisObject()).getContext(), android.R.color.system_accent1_100));
+                    AccentColors.resolve(((View) chain.getThisObject()).getContext(), android.R.color.system_accent1_100),
+                    android.R.color.system_accent1_100);
             for (int i = 0; i < stack.getNumberOfLayers(); i++) {
-                if (stack.getDrawable(i) instanceof GradientDrawable fill && fill.getColor() != null
-                        && WidgetTint.isLightNeutral(fill.getColor().getDefaultColor())) {
+                if (stack.getDrawable(i) instanceof GradientDrawable fill && fill.getColor() != null) {
                     ((GradientDrawable) fill.mutate()).setColor(WidgetTint.apply(fill.getColor().getDefaultColor(), accent));
                     report("brightness layer " + i);
                 }
@@ -195,9 +211,29 @@ final class QuickSettingsTint {
     private ColorStateList tint(Resources resources, int id, ColorStateList colors, Resources.Theme theme) {
         if (colors == null || colors.isStateful()) return colors;
         int color = colors.getDefaultColor();
-        if (!WidgetTint.isLightNeutral(color)) return colors;
+        if (!surface(resources, id) && !WidgetTint.isLightNeutral(color)) return colors;
         int tinted = tint(resources, id, color, theme);
         return tinted == color ? colors : ColorStateList.valueOf(tinted);
+    }
+
+    private final Set<Integer> surfaceIds = ConcurrentHashMap.newKeySet();
+    private volatile boolean resolved;
+
+    /** Whitelisted surfaces by id: one set lookup per read, no name or chroma test. */
+    private boolean surface(Resources resources, int id) {
+        if (id == 0) return false;
+        if (!resolved) {
+            synchronized (surfaceIds) {
+                if (!resolved) {
+                    for (String entry : SURFACES.keySet()) {
+                        int known = resources.getIdentifier(entry, "color", SYSTEM_UI);
+                        if (known != 0) surfaceIds.add(known);
+                    }
+                    resolved = true;
+                }
+            }
+        }
+        return surfaceIds.contains(id);
     }
 
     /** Callers have already checked that the color is a light neutral. */
@@ -210,7 +246,7 @@ final class QuickSettingsTint {
             ColorSettings.Group group = surfaceGroup(name.substring(PREFIX.length()));
             if (!TintSettings.enabled(group)) return color;
             int tinted = WidgetTint.apply(color, shade(name.substring(PREFIX.length()),
-                    TintSettings.color(group, AccentColors.resolve(resources, accent, theme))));
+                    TintSettings.color(group, AccentColors.resolve(resources, accent, theme), accent)));
             report(name);
             return tinted;
         } catch (Resources.NotFoundException ignored) {

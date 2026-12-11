@@ -16,14 +16,14 @@ final class PointsColors {
             int value = Integer.parseInt(text);
             if (value >= min && value <= max) return value;
         } catch (NumberFormatException ignored) { }
-        throw new IllegalArgumentException("Недопустимое значение: " + key);
+        throw new IllegalArgumentException(Messages.get("points_invalid", key));
     }
 
     static int active(int original, int accent, int brightness) {
         if (!neutral(original)) return original;
-        int rgb = original & 0x00ffffff;
-        boolean foreground = WidgetTint.isLightNeutral(original) || rgb == 0x00221919 || rgb == 0x00191c1e;
-        int base = foreground ? WidgetTint.apply(original, accent) : original;
+        // The progress paint is the active role whatever tone the theme gives it: the current
+        // palette uses #f1f0f7 at night and #1a1b20 in the day theme, so brightness is no test.
+        int base = WidgetTint.apply(original, accent);
         int result = original & 0xff000000;
         for (int shift = 0; shift <= 16; shift += 8) {
             result |= Math.min(255, ((base >>> shift) & 255) * brightness / 100) << shift;
@@ -61,6 +61,7 @@ final class PointsColors {
 
     private static boolean neutral(int color) {
         int r = (color >>> 16) & 255, g = (color >>> 8) & 255, b = color & 255;
-        return color >>> 24 != 0 && Math.max(r, Math.max(g, b)) - Math.min(r, Math.min(g, b)) <= 24;
+        return color >>> 24 != 0
+                && Math.max(r, Math.max(g, b)) - Math.min(r, Math.min(g, b)) <= WidgetTint.NEUTRAL_CHROMA;
     }
 }

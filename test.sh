@@ -10,6 +10,7 @@ mkdir -p build/tests
     app/src/main/java/dev/astra/nothingaccenticons/LastColorValue.java \
     app/src/main/java/dev/astra/nothingaccenticons/DrawMethodLookup.java \
     app/src/main/java/dev/astra/nothingaccenticons/LockscreenClockState.java tests/LockscreenClockStateTest.java \
+    app/src/main/java/dev/astra/nothingaccenticons/Messages.java \
     app/src/main/java/dev/astra/nothingaccenticons/ColorSettings.java \
     app/src/main/java/dev/astra/nothingaccenticons/PaletteSource.java tests/PaletteSourceTest.java \
     app/src/main/java/dev/astra/nothingaccenticons/NativePaletteGuard.java tests/NativePaletteGuardTest.java \

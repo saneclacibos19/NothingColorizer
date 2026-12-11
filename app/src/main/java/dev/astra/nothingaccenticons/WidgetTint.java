@@ -41,15 +41,21 @@ final class WidgetTint {
         return rgb == 0x00221919 || rgb == 0x00191c1e;
     }
 
+    /**
+     * Chroma allowance for a themed neutral. Iconify's warm themes resolve "white" to about
+     * #feeee4, and the themed Tokyo Night palette used here resolves it to #d6ddf8 (34), so a
+     * tighter bound leaves dot-matrix widgets and their text uncoloured. Saturated pastels stay
+     * well above it: the accent #ffdcc5 is 58 and the warm warning #fff3c8 is 55.
+     */
+    static final int NEUTRAL_CHROMA = 40;
+
     static boolean isLightNeutral(int color) {
         if ((color >>> 24) == 0) return false;
         int red = (color >> 16) & 255, green = (color >> 8) & 255, blue = color & 255;
         int min = Math.min(red, Math.min(green, blue));
         int max = Math.max(red, Math.max(green, blue));
         // Native Nothing calendar text and screen-time dots use this warm off-white.
-        // Iconify's warm themes resolve their "white" to neutrals up to about #feeee4, so the
-        // chroma allowance covers a warm tint while saturated state colours stay untouched.
-        return (color & 0x00ffffff) == 0x00ffedec || min >= 180 && max - min <= 32;
+        return (color & 0x00ffffff) == 0x00ffedec || min >= 180 && max - min <= NEUTRAL_CHROMA;
     }
 
     static boolean isWidgetPackage(String pkg) {
@@ -93,7 +99,7 @@ final class WidgetTint {
             int red = (color >> 16) & 255, green = (color >> 8) & 255, blue = color & 255;
             int min = Math.min(red, Math.min(green, blue));
             int max = Math.max(red, Math.max(green, blue));
-            if (max - min > 24) return false;
+            if (max - min > NEUTRAL_CHROMA) return false;
             visible |= min >= 100;
         }
         return visible;

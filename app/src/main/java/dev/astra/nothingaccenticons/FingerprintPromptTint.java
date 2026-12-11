@@ -34,7 +34,8 @@ final class FingerprintPromptTint {
             else if (fingerprint && matches(context, original)) group = ColorSettings.Group.LOCK_FINGERPRINT;
             else return chain.proceed();
             int color = TintSettings.color(group,
-                    AccentColors.resolve(context, android.R.color.system_accent1_100));
+                    AccentColors.resolve(context, android.R.color.system_accent1_100),
+                    android.R.color.system_accent1_100);
             SpannableString styled = new SpannableString(original);
             styled.setSpan(new ForegroundColorSpan(color), 0, styled.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             Object[] args = chain.getArgs().toArray();

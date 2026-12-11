@@ -1,0 +1,59 @@
+2026-12-11 — Nothing A001, owner profile, installed 0.8.8 / versionCode 33.
+Status: test build. Theme colours per element, collections, one-file backup, bilingual UI.
+
+Changes:
+  - Theme colours: every element row opens "Choose a theme colour" — primary, secondary,
+    tertiary, neutral 1, neutral 2 and the live Iconify/system accent, each with its colour
+    circle. Stored as theme:<role>. The global row ("All elements at once") passes its choice
+    down to every row without a colour of its own, and those rows show the followed colour and
+    name instead of "accent".
+  - Why roles did not repaint before: this ROM build shifts the framework ids of
+    system_accent2_*, system_accent3_* and system_neutral2_* against the SDK constants, so
+    android.R.color.system_accent2_100 read system_accent3_400; and the themed palette gives
+    tone 100 of every family the shared foreground #c0caf5. Roles now resolve their resource
+    by name and fall back to the family's own 200 tone when a tone is shared.
+  - Shade: tiles, page indicator, footer and the brightness/volume fills are matched by
+    resource id instead of the old "light neutral" colour test (the themed accent #c0caf5 is
+    not a neutral). New ShadeHeaderTint repaints the shade clock, date and battery percentage
+    TextViews (ids clock, date, battery_percentage_view) behind the "Shade header" and
+    "Battery" rows.
+  - Dot-matrix widgets: the themed "white" is #d6ddf8, channel spread 34, which both
+    neutrality gates (24 in PointsColors, 32 in WidgetTint) rejected, so screen-time, battery
+    and date dots stayed white. The allowance is now 40 (WidgetTint.NEUTRAL_CHROMA); the
+    saturated accent #ffdcc5 (58) and warning #fff3c8 (55) stay out. PointsColors also treats
+    any neutral progress tone as the active role (night #f1f0f7, day #1a1b20).
+  - Collections: a section above the global colour lists saved collections as cards with their
+    colour and name; "Create a collection" opens the same screen with "Save collection" at the
+    bottom, asks for a name and stores it (a matching name overwrites). A long press puts a
+    small white cross in a thin ring on every card; the cross asks for confirmation and
+    deletes. Delete mode is toggled in place, without rebuilding the screen, and is cleared by
+    settings, create/cancel, load, apply and returning to the screen.
+  - Settings: three cards with one-line explanations — reset element settings, export and
+    import. The backup file holds the active element settings and every collection
+    (kind = nothing_colorizer_backup); import fills the draft and adds the collections, and
+    older collection-only files are still accepted. Single-settings export/import and the
+    preset dialogs are gone.
+  - Bilingual: the screens were already resource-based; the validation messages of the
+    Android-free model classes (settings, palette, library, commands) now come from Messages
+    with English and Russian text, so an English UI no longer shows Russian errors.
+
+Verified on the phone:
+  - Roles: the module log shows Foreground applied ffbb9af7 instead of ffc0caf5; the secondary
+    repainted app icons, notification dots, dot-matrix widgets (battery, date, steps, rain),
+    status bar clock and icons, shade clock/date/battery percentage, tiles, page indicator,
+    brightness and volume fills.
+  - Shade: before/after screenshots; QuickSettingsTint logs every surface it applies.
+  - Collections: created, listed, loaded, long-pressed, deleted with confirmation; the library
+    file returned to its previous state; delete mode cleared by settings and by create/cancel.
+  - Backup: exportBackup/decodeBackup exercised on the device through app_process — settings
+    and a collection round-trip, an old collection-only file decodes with empty settings, a
+    foreign kind is rejected.
+  - Version: 0.8.8 / versionCode 33 installed from releases/NothingColorizer-0.8.8.apk; the
+    debug APK builds from the same tree.
+
+Checks: 20 host suites (test.sh), assembleDebug, assembleDebugAndroidTest, lintDebug.
+
+Not verified: the system file picker (SAF) flow for export/import was not driven through the
+UI; the screen-time widget is not on the home screen, so its dots were covered by the shared
+gates and host tests rather than a photo; the day theme; the English UI was not screenshotted
+after the last changes.

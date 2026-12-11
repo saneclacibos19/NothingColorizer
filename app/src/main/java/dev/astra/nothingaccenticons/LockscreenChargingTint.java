@@ -49,7 +49,8 @@ final class LockscreenChargingTint {
                     int shade = StatusBarColors.foregroundShade(original);
                     if (shade == 0) return result;
                     int resource = shade == 100 ? android.R.color.system_accent1_100 : android.R.color.system_accent1_700;
-                    int color = TintSettings.color(ColorSettings.Group.LOCK_CHARGING, AccentColors.resolve(text.getContext(), resource));
+                    int color = TintSettings.color(ColorSettings.Group.LOCK_CHARGING,
+                            AccentColors.resolve(text.getContext(), resource), resource);
                     if (apply(text, true, original, color) && reported.compareAndSet(false, true)) {
                         module.log(Log.INFO, "NothingAccentIcons", "Lockscreen battery indication matched; charging text color applied");
                     }

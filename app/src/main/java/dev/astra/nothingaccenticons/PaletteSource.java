@@ -8,10 +8,10 @@ record PaletteSource(List<Integer> colors) {
     PaletteSource {
         colors = List.copyOf(colors);
         if (colors.size() != 1 && colors.size() != 3) {
-            throw new IllegalArgumentException("Нужен один цвет или три акцента");
+            throw new IllegalArgumentException(Messages.get("source_count"));
         }
         for (int color : colors) {
-            if ((color >>> 24) != 255) throw new IllegalArgumentException("Источник палитры должен быть непрозрачным");
+            if ((color >>> 24) != 255) throw new IllegalArgumentException(Messages.get("source_opaque"));
         }
     }
 

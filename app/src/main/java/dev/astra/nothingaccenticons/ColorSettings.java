@@ -23,8 +23,27 @@ final class ColorSettings {
         Group(String key, String title) { this.key = key; this.title = title; }
     }
 
+    /** Theme families a row can follow instead of the accent; keys are stored in settings. */
+    enum ThemeRole {
+        PRIMARY("primary", "Первичный"), SECONDARY("secondary", "Вторичный"),
+        TERTIARY("tertiary", "Третичный"), NEUTRAL1("neutral1", "Нейтральный 1"),
+        NEUTRAL2("neutral2", "Нейтральный 2");
+        final String key, title;
+        ThemeRole(String key, String title) { this.key = key; this.title = title; }
+
+        /** The role behind a stored mode, or null when the mode is not a theme role. */
+        static ThemeRole of(String mode) {
+            if (mode == null || !mode.startsWith("theme:")) return null;
+            String key = mode.substring(6);
+            for (ThemeRole role : values()) if (role.key.equals(key)) return role;
+            return null;
+        }
+    }
+
     private final boolean[] enabled = new boolean[Group.values().length];
     private final Integer[] colors = new Integer[Group.values().length];
+    private final ThemeRole[] roles = new ThemeRole[Group.values().length];
+    private final ThemeRole[] widgetRoles = new ThemeRole[WidgetKinds.Kind.values().length];
     private final boolean[] widgetEnabled = new boolean[WidgetKinds.Kind.values().length];
     private final Integer[] widgetColors = new Integer[WidgetKinds.Kind.values().length];
     private int pointsBrightness, pointsVisibility;
@@ -35,12 +54,14 @@ final class ColorSettings {
         result.pointsVisibility = PointsColors.visibility(values);
         boolean master = !"false".equals(values.get("enabled"));
         String global = values.getOrDefault("global", "accent");
-        if (!global.equals("accent")) parseColor(global);
+        if (parseRole(global) == null && !global.equals("accent")) parseColor(global);
         for (Group group : Group.values()) {
             String mode = values.getOrDefault(group.key, "global");
             result.enabled[group.ordinal()] = master && !mode.equals("stock");
             if (mode.equals("global")) mode = global;
-            if (!mode.equals("stock") && !mode.equals("accent")) {
+            ThemeRole role = parseRole(mode);
+            result.roles[group.ordinal()] = role;
+            if (role == null && !mode.equals("stock") && !mode.equals("accent")) {
                 result.colors[group.ordinal()] = parseColor(mode);
             }
         }
@@ -48,20 +69,32 @@ final class ColorSettings {
             String mode = WidgetKinds.mode(values, kind);
             result.widgetEnabled[kind.ordinal()] = master && !mode.equals("stock");
             if (mode.equals("global")) mode = global;
-            if (!mode.equals("stock") && !mode.equals("accent")) {
+            ThemeRole role = parseRole(mode);
+            result.widgetRoles[kind.ordinal()] = role;
+            if (role == null && !mode.equals("stock") && !mode.equals("accent")) {
                 result.widgetColors[kind.ordinal()] = parseColor(mode);
             }
         }
         return result;
     }
 
+    /** Strict for saved settings: a theme token that names no role is invalid. */
+    private static ThemeRole parseRole(String mode) {
+        ThemeRole role = ThemeRole.of(mode);
+        if (role == null && mode.startsWith("theme:")) throw new IllegalArgumentException(Messages.get("unknown_role"));
+        return role;
+    }
+
     boolean enabled(Group group) { return enabled[group.ordinal()]; }
+    /** A theme role keeps the live accent here; the Android side resolves the role's tone. */
     int color(Group group, int systemAccent) {
         Integer custom = colors[group.ordinal()];
         return custom == null ? systemAccent : custom;
     }
+    ThemeRole role(Group group) { return roles[group.ordinal()]; }
 
     boolean widgetEnabled(WidgetKinds.Kind kind) { return kind != null && widgetEnabled[kind.ordinal()]; }
+    ThemeRole widgetRole(WidgetKinds.Kind kind) { return kind == null ? null : widgetRoles[kind.ordinal()]; }
     int pointsBrightness() { return pointsBrightness; }
     int pointsVisibility() { return pointsVisibility; }
     boolean anyWidgetEnabled() {
@@ -77,7 +110,7 @@ final class ColorSettings {
 
     static int parseColor(String value) {
         if (value == null || !value.matches("#[0-9a-fA-F]{6}")) {
-            throw new IllegalArgumentException("Цвет должен иметь вид #RRGGBB");
+            throw new IllegalArgumentException(Messages.get("color_format"));
         }
         return 0xff000000 | Integer.parseInt(value.substring(1), 16);
     }

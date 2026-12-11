@@ -9,8 +9,10 @@ public final class PointsColorsTest {
             check(PointsColors.active(day, 0xff524343, 100) == WidgetTint.apply(day, 0xff524343),
                     "Native active day dots follow the icon foreground and preserve alpha");
         }
-        check(PointsColors.active(0xff382e2e, accent, 100) == 0xff382e2e,
-                "Unrelated dark values do not become the accent");
+        // The progress paint is the active role in every tone: this palette is #f1f0f7 at night
+        // and #1a1b20 in the day theme, and the launcher foreground follows the same theme.
+        check(PointsColors.active(0xff1a1b20, accent, 100) == WidgetTint.apply(0xff1a1b20, accent),
+                "Day-theme neutral progress becomes the accent");
         for (int edge : new int[]{0xff000000, 0xffffffff}) {
             for (int brightness : new int[]{50, 100, 150}) {
                 check(PointsColors.track(0xffc5c7c9, 0xff221919, edge, brightness, 60)
@@ -18,6 +20,8 @@ public final class PointsColorsTest {
                         "Extreme day accents retain distinct active and inactive dots");
             }
         }
+        check(PointsColors.active(0xffd6ddf8, accent, 100) == WidgetTint.apply(0xffd6ddf8, accent),
+                "Cooled theme neutral progress becomes the accent");
         check(PointsColors.active(0xffffedec, 0xffffdad9, 100) == 0xffffdad9,
                 "Observed native night dots use the icon accent at neutral brightness");
         check(PointsColors.active(0x80ffedec, 0xffffdad9, 100) == 0x80ffdad9,

@@ -21,12 +21,14 @@ final class PaletteLibrary {
     // AtomicFile does not lock. Share a lock across repository instances in this app process.
     private static final Object LOCK = new Object();
     private static final int MAX_BYTES = 1024 * 1024;
+    private static final String BACKUP = "nothing_colorizer_backup";
+    private static final String COLLECTION = "nothing_accent_collection";
     private final AtomicFile file;
 
     record Entry(String id, String name, PaletteDocument document) {
         Entry {
-            if (id == null || id.isBlank() || id.length() > 128) throw new IllegalArgumentException("Неверный ID образца");
-            if (name == null || name.isBlank() || name.length() > 256) throw new IllegalArgumentException("Неверное имя образца");
+            if (id == null || id.isBlank() || id.length() > 128) throw new IllegalArgumentException(Messages.get("entry_id"));
+            if (name == null || name.isBlank() || name.length() > 256) throw new IllegalArgumentException(Messages.get("entry_name"));
             Objects.requireNonNull(document);
         }
     }
@@ -40,20 +42,51 @@ final class PaletteLibrary {
         synchronized (LOCK) { return withLegacy(read(), legacy).entries; }
     }
 
-    String exportCollection() throws Exception {
+    /** Active element settings plus every collection, so one file restores both. */
+    String exportBackup(Map<String, String> settings) throws Exception {
         synchronized (LOCK) {
-            return new JSONObject().put("version", 1).put("kind", "nothing_accent_collection")
-                    .put("entries", encodeEntries(read().entries)).toString();
+            return new JSONObject().put("version", 1).put("kind", BACKUP)
+                    .put("settings", new JSONObject(settings))
+                    .put("entries", encodeEntries(read().entries)).toString(2);
         }
     }
 
+    /** Empty settings mean an older collection-only file, which import still accepts. */
+    record Backup(Map<String, String> settings, List<Entry> entries) { }
+
+    static Backup decodeBackup(String text) throws Exception {
+        if (text.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) throw new IOException(Messages.get("file_too_large"));
+        JSONObject root = new JSONObject(text);
+        if (COLLECTION.equals(root.opt("kind"))) {
+            return new Backup(Map.of(), decodeCollection(text));
+        }
+        requireKeys(root, Set.of("version", "kind", "settings", "entries"));
+        if (!BACKUP.equals(root.get("kind"))) throw new IllegalArgumentException(Messages.get("backup_kind"));
+        Map<String, String> settings = SettingsDocument.decode(new JSONObject()
+                .put("version", 1).put("settings", root.getJSONObject("settings")).toString());
+        return new Backup(settings, decodeEntries(root.getJSONArray("entries")));
+    }
+
     static List<Entry> decodeCollection(String text) throws Exception {
-        if (text.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) throw new IOException("Коллекция слишком большая");
         JSONObject root = new JSONObject(text);
         requireKeys(root, Set.of("version", "kind", "entries"));
-        if (!"nothing_accent_collection".equals(root.get("kind"))) throw new IllegalArgumentException("Это не коллекция Nothing Colorizer");
-        return decodeLocal(new JSONObject().put("version", root.get("version")).put("legacy_imported", false)
-                .put("entries", root.getJSONArray("entries"))).entries;
+        if (!COLLECTION.equals(root.get("kind"))) throw new IllegalArgumentException(Messages.get("collection_kind"));
+        return decodeEntries(root.getJSONArray("entries"));
+    }
+
+    private static List<Entry> decodeEntries(JSONArray array) throws Exception {
+        var entries = new ArrayList<Entry>();
+        var ids = new HashSet<String>();
+        for (int i = 0; i < array.length(); i++) {
+            JSONObject item = array.getJSONObject(i);
+            requireKeys(item, Set.of("id", "name", "palette"));
+            if (!(item.get("id") instanceof String id) || !(item.get("name") instanceof String name)) {
+                throw new IllegalArgumentException(Messages.get("collection_entry"));
+            }
+            if (!ids.add(id)) throw new IllegalArgumentException(Messages.get("collection_duplicate"));
+            entries.add(new Entry(id, name, PaletteDocument.decode(item.getJSONObject("palette").toString())));
+        }
+        return List.copyOf(entries);
     }
 
     void merge(List<Entry> incoming) throws Exception {
@@ -133,35 +166,23 @@ final class PaletteLibrary {
             if (file.getBaseFile().exists()) throw missing;
             return new State(List.of(), false);
         }
-        if (bytes.length > MAX_BYTES) throw new IOException("Коллекция слишком большая");
+        if (bytes.length > MAX_BYTES) throw new IOException(Messages.get("collection_too_large"));
         return decodeLocal(new JSONObject(new String(bytes, StandardCharsets.UTF_8)));
     }
 
     private static State decodeLocal(JSONObject root) throws Exception {
         if (!(root.get("version") instanceof Integer version) || version != 1
                 || !(root.get("legacy_imported") instanceof Boolean migrated)) {
-            throw new IllegalArgumentException("Неизвестный формат коллекции");
+            throw new IllegalArgumentException(Messages.get("collection_format"));
         }
         requireKeys(root, Set.of("version", "legacy_imported", "entries"));
-        JSONArray array = root.getJSONArray("entries");
-        var entries = new ArrayList<Entry>();
-        var ids = new HashSet<String>();
-        for (int i = 0; i < array.length(); i++) {
-            JSONObject item = array.getJSONObject(i);
-            requireKeys(item, Set.of("id", "name", "palette"));
-            if (!(item.get("id") instanceof String id) || !(item.get("name") instanceof String name)) {
-                throw new IllegalArgumentException("Неверная запись коллекции");
-            }
-            if (!ids.add(id)) throw new IllegalArgumentException("Повторяющийся ID образца");
-            entries.add(new Entry(id, name, PaletteDocument.decode(item.getJSONObject("palette").toString())));
-        }
-        return new State(List.copyOf(entries), migrated);
+        return new State(decodeEntries(root.getJSONArray("entries")), migrated);
     }
 
     private void write(State state) throws Exception {
         byte[] bytes = new JSONObject().put("version", 1).put("legacy_imported", state.migrated)
                 .put("entries", encodeEntries(state.entries)).toString().getBytes(StandardCharsets.UTF_8);
-        if (bytes.length > MAX_BYTES) throw new IOException("Коллекция слишком большая");
+        if (bytes.length > MAX_BYTES) throw new IOException(Messages.get("collection_too_large"));
         FileOutputStream output = null;
         try {
             output = file.startWrite();
@@ -172,7 +193,7 @@ final class PaletteLibrary {
             throw error;
         }
         if (!read().equals(new State(List.copyOf(state.entries), state.migrated))) {
-            throw new IOException("Сохранение коллекции не подтверждено");
+            throw new IOException(Messages.get("collection_unconfirmed"));
         }
     }
 
@@ -185,12 +206,12 @@ final class PaletteLibrary {
 
     private static int index(List<Entry> entries, String id) {
         for (int i = 0; i < entries.size(); i++) if (entries.get(i).id.equals(id)) return i;
-        throw new IllegalArgumentException("Образец не найден");
+        throw new IllegalArgumentException(Messages.get("entry_missing"));
     }
 
     private static void requireKeys(JSONObject object, Set<String> keys) {
-        if (object.length() != keys.size()) throw new IllegalArgumentException("Неверные поля коллекции");
+        if (object.length() != keys.size()) throw new IllegalArgumentException(Messages.get("collection_fields"));
         var names = object.keys();
-        while (names.hasNext()) if (!keys.contains(names.next())) throw new IllegalArgumentException("Неизвестное поле коллекции");
+        while (names.hasNext()) if (!keys.contains(names.next())) throw new IllegalArgumentException(Messages.get("collection_unknown"));
     }
 }

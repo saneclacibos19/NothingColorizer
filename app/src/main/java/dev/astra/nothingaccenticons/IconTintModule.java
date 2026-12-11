@@ -80,6 +80,10 @@ public class IconTintModule extends XposedModule {
             catch (ReflectiveOperationException | RuntimeException | LinkageError error) {
                 log(Log.ERROR, TAG, "Status bar tint unavailable", error);
             }
+            try { ShadeHeaderTint.install(this, param.getClassLoader()); }
+            catch (ReflectiveOperationException | RuntimeException | LinkageError error) {
+                log(Log.ERROR, TAG, "Shade header tint unavailable", error);
+            }
             return;
         }
         if (!LAUNCHER.equals(param.getPackageName())) return;
@@ -119,7 +123,8 @@ public class IconTintModule extends XposedModule {
         if (ForegroundTint.isNotificationDot(name)) {
             if (!TintSettings.enabled(ColorSettings.Group.NOTIFICATION_DOT)) return original;
             int tinted = WidgetTint.apply(original, TintSettings.color(ColorSettings.Group.NOTIFICATION_DOT,
-                    TintSettings.accent(resources, android.R.color.system_accent1_100, theme)));
+                    TintSettings.accent(resources, android.R.color.system_accent1_100, theme),
+                    android.R.color.system_accent1_100));
             log(Log.INFO, TAG, "Notification dot applied: " + name);
             return tinted;
         }
@@ -127,14 +132,15 @@ public class IconTintModule extends XposedModule {
             if (!TintSettings.enabled(ColorSettings.Group.NAVIGATION)) return original;
             int shade = name.endsWith("_light_color") ? android.R.color.system_accent1_100
                     : android.R.color.system_accent1_700;
-            return WidgetTint.apply(original, TintSettings.color(ColorSettings.Group.NAVIGATION, resources.getColor(shade, theme)));
+            return WidgetTint.apply(original,
+                    TintSettings.color(ColorSettings.Group.NAVIGATION, resources.getColor(shade, theme), shade));
         }
         if (ForegroundTint.isTargetResource(name)) {
             if (!TintSettings.enabled(ColorSettings.Group.ICONS)) return original;
             int resource = resources.getIdentifier("mono_color_foreground_color", "color", LAUNCHER);
             if (resource == 0) throw new IllegalStateException("Launcher accent resource missing");
-            int tinted = ForegroundTint.apply(name, original,
-                    TintSettings.color(ColorSettings.Group.ICONS, resources.getColor(resource, theme)));
+            int tinted = ForegroundTint.apply(name, original, TintSettings.color(ColorSettings.Group.ICONS,
+                    resources.getColor(resource, theme), android.R.color.system_accent1_100));
             if (reportedTint.compareAndSet(false, true)) {
                 log(Log.INFO, TAG, "Foreground applied: " + Integer.toHexString(tinted));
             }
@@ -180,7 +186,8 @@ public class IconTintModule extends XposedModule {
         if (TintSettings.enabled(ColorSettings.Group.FOLDERS) && original != null && id != 0
                 && ForegroundTint.isFolderCoverPalette(resources.getResourceName(id))) {
             return ColorStateList.valueOf(TintSettings.color(ColorSettings.Group.FOLDERS,
-                    AccentColors.resolve(resources, android.R.color.system_accent1_100, theme)));
+                    AccentColors.resolve(resources, android.R.color.system_accent1_100, theme),
+                    android.R.color.system_accent1_100));
         }
         // Keep stateful controls intact instead of losing disabled/pressed states.
         if (original == null || original.isStateful()) return original;

@@ -35,9 +35,12 @@ final class PaletteLibraryDeviceTest {
             reopened.delete(old.id());
             reopened.migrateLegacy(Map.of("Старая тема", SettingsDocument.encode(Map.of("seed", "#112233"))));
             check(reopened.entries().size() == 2, "Deleted migrated item never resurrects");
-            String backup = reopened.exportCollection();
-            var imported = PaletteLibrary.decodeCollection(backup);
-            check(imported.equals(reopened.entries()), "Collection export roundtrip includes IDs/order/settings/source");
+            String backup = reopened.exportBackup(Map.of("global", "theme:primary", "icons", "#112233"));
+            var restored = PaletteLibrary.decodeBackup(backup);
+            check(restored.settings().equals(Map.of("global", "theme:primary", "icons", "#112233")),
+                    "Backup carries the active element settings");
+            check(restored.entries().equals(reopened.entries()), "Backup roundtrip includes IDs/order/settings/source");
+            var imported = restored.entries();
             reopened.merge(imported);
             check(reopened.entries().size() == 2, "Repeated import is a no-op");
             var conflict = new PaletteLibrary.Entry(imported.get(0).id(), "Conflicting variant", single);
@@ -46,7 +49,7 @@ final class PaletteLibraryDeviceTest {
             reopened.merge(List.of(conflict));
             check(reopened.entries().size() == 3, "Repeated conflicting import does not duplicate content");
             byte[] beforeInvalidImport = Files.readAllBytes(file.toPath());
-            try { reopened.merge(PaletteLibrary.decodeCollection("{}")); throw new AssertionError("Bad backup accepted"); }
+            try { reopened.merge(PaletteLibrary.decodeBackup("{}").entries()); throw new AssertionError("Bad backup accepted"); }
             catch (org.json.JSONException | IllegalArgumentException expected) { }
             check(java.util.Arrays.equals(beforeInvalidImport, Files.readAllBytes(file.toPath())), "Invalid import changes nothing");
             byte[] before = Files.readAllBytes(file.toPath());

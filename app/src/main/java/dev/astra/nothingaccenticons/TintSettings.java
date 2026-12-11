@@ -35,7 +35,13 @@ final class TintSettings {
     }
 
     static boolean enabled(ColorSettings.Group group) { return snapshot.enabled(group); }
-    static int color(ColorSettings.Group group, int accent) { return snapshot.color(group, accent); }
+    /** Own colour, else a theme role at the requested tone, else the accent the caller resolved. */
+    static int color(ColorSettings.Group group, int accent, int shade) {
+        ColorSettings.ThemeRole role = snapshot.role(group);
+        android.content.Context host = paletteContext;
+        int themed = role == null || host == null ? 0 : AccentColors.role(host, shade, role);
+        return themed == 0 ? snapshot.color(group, accent) : themed;
+    }
     static boolean widgetEnabled(WidgetKinds.Kind kind) { return snapshot.widgetEnabled(kind); }
     static boolean anyWidgetEnabled() { return snapshot.anyWidgetEnabled(); }
     static int pointsBrightness() { return snapshot.pointsBrightness(); }
@@ -47,8 +53,15 @@ final class TintSettings {
         return basic != 0 ? basic : host.getColor(launcherForeground);
     }
     static int widgetColor(WidgetKinds.Kind kind, int accent) {
-        int foreground = kind == WidgetKinds.Kind.CALENDAR || kind == WidgetKinds.Kind.SCREEN_TIME
-                ? launcherForeground(accent) : accent;
-        return snapshot.widgetColor(kind, accent, foreground);
+        ColorSettings.ThemeRole role = snapshot.widgetRole(kind);
+        android.content.Context host = paletteContext;
+        int themed = role == null || host == null ? 0
+                : AccentColors.role(host, android.R.color.system_accent1_100, role);
+        int color = themed == 0 ? accent : themed;
+        // A role replaces the launcher foreground too: the dots must not fall back to it.
+        int foreground = themed == 0
+                && (kind == WidgetKinds.Kind.CALENDAR || kind == WidgetKinds.Kind.SCREEN_TIME)
+                ? launcherForeground(color) : color;
+        return snapshot.widgetColor(kind, color, foreground);
     }
 }

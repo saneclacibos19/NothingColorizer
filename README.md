@@ -42,7 +42,7 @@ alone.
 
 <table>
 <tr><th>Element</th><th>What happens</th></tr>
-<tr><td>Status bar icons, quick-settings header and clock</td><td>Light neutrals become the accent; state colours (red errors, power-save yellow) stay</td></tr>
+<tr><td>Status bar and shade</td><td>Icons, shade clock and date, battery percentage, active tiles, brightness and volume fills; state colours (red errors, power-save yellow) stay</td></tr>
 <tr><td>Battery glyph (status bar and panel)</td><td>Palette replaced where the ROM applies it, including the charging state</td></tr>
 <tr><td>Volume panel</td><td>Slider fill, icons, selected ringer background</td></tr>
 <tr><td>Bluetooth tile</td><td>Container becomes a slightly darker step of the same accent</td></tr>
@@ -97,16 +97,25 @@ Tint elements            [switch]
   Clocks · Weather · Photo · Calendar · Steps · Battery · Music · News · Compass · Recorder · Screen time
 ```
 
-Every row has three states:
+Every row opens the same three choices:
 
-- **Iconify / system accent** — follow the live palette;
+- **Choose a theme colour** — the Android theme families as a list of colour circles:
+  primary, secondary, tertiary, neutral 1 and neutral 2, plus the live Iconify / system
+  accent. The element is painted with that family, so the accent stops being the only option;
 - **Own colour** — HSV and HEX editor with a saturation slider, stored as `#rrggbb`;
 - **Do not repaint** — keep the stock colour.
 
 **All elements at once** is a shortcut: one colour and one saturation for everything that
-still follows the global mode. Rows with their own colour keep it, so the panel works as a
-"repaint everything, then fine-tune" switch. The gear in the top-right corner holds
-element presets, settings import/export and a draft reset.
+still follows the global mode; a theme family chosen there reaches every row that has no
+colour of its own. Rows with their own colour keep it, so the panel works as a "repaint
+everything, then fine-tune" switch.
+
+**Collections** sit above the global colour: each card shows the collection's colour and
+name, and loads it into the draft. **Create a collection** opens the same screen with
+**Save collection** at the bottom, asks for a name and stores the current settings; a
+long-press puts a small ✕ on every card's corner and deletes after confirmation. The gear in the
+top-right corner keeps a draft reset and a backup export/import: one file with the
+current element settings and every collection.
 
 Press **Save and apply**. The app writes the snapshot and signals only the affected
 process, which restarts itself with the new settings.
