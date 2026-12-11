@@ -14,9 +14,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.8.8 \
+          set +e
+          out=$(gh release create v0.8.8 \
             --title "0.8.8 — theme colours, collections, backup" \
             --notes-file releases/NothingColorizer-0.8.8-release-notes.md \
             releases/NothingColorizer-0.8.8.apk \
             releases/NothingColorizer-0.8.8-debug.apk \
-            releases/NothingColorizer-0.8.8.SHA256SUMS
+            releases/NothingColorizer-0.8.8.SHA256SUMS 2>&1)
+          code=$?
+          echo "$out"
+          escaped=$(printf '%s' "$out" | sed 's/%/%25/g; s/\r/%0D/g' | tr '\n' '\001' | sed 's/\x01/%0A/g')
+          if [ "$code" -ne 0 ]; then
+            echo "::error title=gh release failed ($code)::$escaped"
+            exit "$code"
+          fi
+          echo "::notice title=Release published::$escaped"
