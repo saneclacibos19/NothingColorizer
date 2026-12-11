@@ -1,0 +1,22 @@
+name: Publish 0.8.8
+on:
+  push:
+    tags: ['v0.8.8']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.8.8 \
+            --title "0.8.8 — theme colours, collections, backup" \
+            --notes-file releases/NothingColorizer-0.8.8-release-notes.md \
+            releases/NothingColorizer-0.8.8.apk \
+            releases/NothingColorizer-0.8.8-debug.apk \
+            releases/NothingColorizer-0.8.8.SHA256SUMS
