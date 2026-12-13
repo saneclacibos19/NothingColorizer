@@ -40,6 +40,9 @@ final class ColorSettings {
         }
     }
 
+    /** Launcher display preference, not a colour: hides the work-profile badge on app icons. */
+    static final String WORK_BADGE = "work_badge";
+
     private final boolean[] enabled = new boolean[Group.values().length];
     private final Integer[] colors = new Integer[Group.values().length];
     private final ThemeRole[] roles = new ThemeRole[Group.values().length];
@@ -47,11 +50,13 @@ final class ColorSettings {
     private final boolean[] widgetEnabled = new boolean[WidgetKinds.Kind.values().length];
     private final Integer[] widgetColors = new Integer[WidgetKinds.Kind.values().length];
     private int pointsBrightness, pointsVisibility;
+    private boolean hideWorkBadge;
 
     static ColorSettings from(Map<String, String> values) {
         ColorSettings result = new ColorSettings();
         result.pointsBrightness = PointsColors.brightness(values);
         result.pointsVisibility = PointsColors.visibility(values);
+        result.hideWorkBadge = "hide".equals(values.get(WORK_BADGE));
         boolean master = !"false".equals(values.get("enabled"));
         String global = values.getOrDefault("global", "accent");
         if (parseRole(global) == null && !global.equals("accent")) parseColor(global);
@@ -86,6 +91,9 @@ final class ColorSettings {
     }
 
     boolean enabled(Group group) { return enabled[group.ordinal()]; }
+    /** True when the row has a colour of its own, rather than the live accent or a theme family. */
+    boolean custom(Group group) { return colors[group.ordinal()] != null; }
+    boolean hideWorkBadge() { return hideWorkBadge; }
     /** A theme role keeps the live accent here; the Android side resolves the role's tone. */
     int color(Group group, int systemAccent) {
         Integer custom = colors[group.ordinal()];

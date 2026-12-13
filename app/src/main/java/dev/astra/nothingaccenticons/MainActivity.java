@@ -263,7 +263,19 @@ public final class MainActivity extends Activity {
         section(getString(R.string.section_shade), ColorSettings.Group.QS, ColorSettings.Group.HEADER, ColorSettings.Group.STATUS,
                 ColorSettings.Group.BATTERY, ColorSettings.Group.BRIGHTNESS, ColorSettings.Group.VOLUME);
         widgets();
+        if (!creating) workBadge();
         if (creating) primaryButton(getString(R.string.collection_save), this::saveCollection);
+    }
+
+    /** Launcher preference, not a colour: the last switch on the screen, after every element row. */
+    private void workBadge() {
+        Switch badge = new Switch(this);
+        badge.setText(R.string.work_badge_hide);
+        badge.setChecked("hide".equals(draft.getOrDefault(ColorSettings.WORK_BADGE, "show")));
+        badge.setOnCheckedChangeListener((view, checked) ->
+                draft.put(ColorSettings.WORK_BADGE, checked ? "hide" : "show"));
+        content.addView(badge);
+        label(getString(R.string.work_badge_hint), false);
     }
 
     /** Saved collections above the global colour; a card loads its settings into the draft. */

@@ -37,6 +37,8 @@
     <string name="section_lockscreen">Lockscreen</string>
     <string name="section_home">Home screen</string>
     <string name="section_shade">Notification shade</string>
+    <string name="work_badge_hide">Hide the work profile badge</string>
+    <string name="work_badge_hint">The small badge on home screen icons of apps from the work profile.</string>
     <string name="section_widgets">Widgets</string>
 
     <string name="mode_accent">Iconify / system accent</string>

@@ -19,9 +19,13 @@ final class ApplyTargets {
     static int changed(Map<String, ?> before, Map<String, String> after) {
         String oldEnabled = value(before, "enabled", "true"), newEnabled = value(after, "enabled", "true");
         if (!oldEnabled.equals(newEnabled)) return LAUNCHER | SYSTEM_UI;
-        if (newEnabled.equals("false")) return 0;
-        if (!value(before, "global", "accent").equals(value(after, "global", "accent"))) return LAUNCHER | SYSTEM_UI;
-        int result = 0;
+        // The badge is a launcher display preference, so it applies with the master switch off too.
+        int result = value(before, ColorSettings.WORK_BADGE, "show")
+                .equals(value(after, ColorSettings.WORK_BADGE, "show")) ? 0 : LAUNCHER;
+        if (newEnabled.equals("false")) return result;
+        if (!value(before, "global", "accent").equals(value(after, "global", "accent"))) {
+            return result | LAUNCHER | SYSTEM_UI;
+        }
         for (ColorSettings.Group group : ColorSettings.Group.values()) {
             if (value(before, group.key, "global").equals(value(after, group.key, "global"))) continue;
             result |= switch (group) {

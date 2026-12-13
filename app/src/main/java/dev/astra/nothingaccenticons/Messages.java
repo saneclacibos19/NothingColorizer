@@ -22,6 +22,8 @@ final class Messages {
             case "settings_string" -> ru ? "Ожидалась строка: %1$s" : "Expected a string: %1$s";
             case "settings_unknown" -> ru ? "Неизвестные поля настроек" : "Unknown settings fields";
             case "settings_master" -> ru ? "Неверное значение общего выключателя" : "Invalid master switch value";
+            case "settings_work_badge" -> ru ? "Неверное значение значка рабочего профиля"
+                    : "Invalid work profile badge value";
             case "settings_style" -> ru ? "Неизвестный Monet style" : "Unknown Monet style";
             case "shade_too_many" -> ru ? "Слишком много оттенков" : "Too many shades";
             case "shade_format" -> ru ? "Оттенок: accent1_100=#RRGGBB (accent1/2/3, neutral1/2)"

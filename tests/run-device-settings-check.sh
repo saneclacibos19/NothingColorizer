@@ -8,6 +8,7 @@ out="build/device-settings-check"
 remote="/data/local/tmp/nothing-accent-settings-check-$$.zip"
 mkdir -p "$out/classes"
 javac --release 17 -cp "$sdk/platforms/android-36/android.jar" -d "$out/classes" \
+    app/src/main/java/dev/astra/nothingaccenticons/Messages.java \
     app/src/main/java/dev/astra/nothingaccenticons/ColorSettings.java \
     app/src/main/java/dev/astra/nothingaccenticons/PointsColors.java \
     app/src/main/java/dev/astra/nothingaccenticons/WidgetKinds.java \

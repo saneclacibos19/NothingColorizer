@@ -35,12 +35,22 @@ final class TintSettings {
     }
 
     static boolean enabled(ColorSettings.Group group) { return snapshot.enabled(group); }
+    static boolean hideWorkBadge() { return snapshot.hideWorkBadge(); }
     /** Own colour, else a theme role at the requested tone, else the accent the caller resolved. */
     static int color(ColorSettings.Group group, int accent, int shade) {
         ColorSettings.ThemeRole role = snapshot.role(group);
         android.content.Context host = paletteContext;
         int themed = role == null || host == null ? 0 : AccentColors.role(host, shade, role);
         return themed == 0 ? snapshot.color(group, accent) : themed;
+    }
+    /**
+     * Status bar surfaces sit on whatever background the caller reported, so the colour is bounded
+     * to a legible tone there. Iconify BASIC resolves every tone to one colour, so this cannot be
+     * left to the accent or the theme role. The tone parameter is one of the two accent resources.
+     */
+    static int adaptiveColor(ColorSettings.Group group, int accent, int resource) {
+        int tone = resource == android.R.color.system_accent1_100 ? 100 : 700;
+        return StatusBarColors.legible(color(group, accent, resource), tone);
     }
     static boolean widgetEnabled(WidgetKinds.Kind kind) { return snapshot.widgetEnabled(kind); }
     static boolean anyWidgetEnabled() { return snapshot.anyWidgetEnabled(); }

@@ -7,7 +7,8 @@ public final class SettingsDocumentDeviceTest {
         Map<String, String> original = Map.of("global", "#112233", "battery", "stock",
                 "emoji", "#abcdef", "seed", "#123456", "style", "VIBRANT",
                 "overrides", "accent1_100=#334455\nneutral1_900=#000000",
-                "widget_clocks", "#aa0000", "widget_photo", "stock", "widget_weather", "accent");
+                "widget_clocks", "#aa0000", "widget_photo", "stock", "widget_weather", "accent",
+                ColorSettings.WORK_BADGE, "hide");
         check(SettingsDocument.decode(SettingsDocument.encode(original)).equals(original), "Exact settings roundtrip");
         Map<String, String> appearance = Map.of("widget_screentime", "#b8d95a", PointsColors.BRIGHTNESS, "150", PointsColors.VISIBILITY, "60");
         check(SettingsDocument.decode(SettingsDocument.encode(appearance)).equals(appearance), "Appearance roundtrip");
@@ -21,6 +22,7 @@ public final class SettingsDocumentDeviceTest {
                 "{\"version\":1,\"settings\":{\"enabled\":\"maybe\"}}",
                 "{\"version\":1,\"settings\":{\"rootCommand\":\"id\"}}",
                 "{\"version\":1,\"settings\":{\"style\":\"VIBRANT;id\"}}",
+                "{\"version\":1,\"settings\":{\"work_badge\":\"maybe\"}}",
                 "{\"version\":1,\"settings\":{\"widget_clocks\":\"bad\"}}",
                 "{\"version\":1,\"settings\":{\"widget_unknown\":\"stock\"}}",
                 "{\"version\":1,\"settings\":{\"overrides\":\"accent4_100=#ffffff\"}}",

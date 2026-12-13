@@ -21,6 +21,10 @@ public final class ApplyTargetsTest {
                 "Changes while disabled need no restart");
         check(ApplyTargets.changed(Map.of(), Map.of("widget_weather", "global")) == 0, "New explicit default equals inherited default");
         check(ApplyTargets.changed(Map.of(), Map.of("seed", "#ff0000", "style", "VIBRANT")) == 0, "Native theme updates already have their own events");
+        check(ApplyTargets.changed(Map.of(), Map.of(ColorSettings.WORK_BADGE, "hide")) == ApplyTargets.LAUNCHER,
+                "The badge only restarts the launcher");
+        check(ApplyTargets.changed(Map.of("enabled", "false"), Map.of("enabled", "false", ColorSettings.WORK_BADGE, "hide"))
+                == ApplyTargets.LAUNCHER, "The badge applies with the master switch off");
         check(!ApplyTargets.commandKey(ApplyTargets.SYSTEM_UI, 0).equals(ApplyTargets.commandKey(ApplyTargets.SYSTEM_UI, 11)),
                 "Applying in owner profile must not restart another user's SystemUI");
         check(ApplyTargets.userIdForUid(10385) == 0 && ApplyTargets.userIdForUid(1110385) == 11, "Use actual caller profile, not a fixed owner user");

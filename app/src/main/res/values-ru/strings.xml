@@ -37,6 +37,8 @@
     <string name="section_lockscreen">Экран блокировки</string>
     <string name="section_home">Рабочий стол</string>
     <string name="section_shade">Шторка уведомлений</string>
+    <string name="work_badge_hide">Скрыть значок рабочего профиля</string>
+    <string name="work_badge_hint">Небольшой значок на иконках приложений рабочего профиля.</string>
     <string name="section_widgets">Виджеты</string>
 
     <string name="mode_accent">Акцент Iconify / системы</string>

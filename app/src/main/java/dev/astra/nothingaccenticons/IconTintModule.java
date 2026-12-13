@@ -87,6 +87,12 @@ public class IconTintModule extends XposedModule {
             return;
         }
         if (!LAUNCHER.equals(param.getPackageName())) return;
+        if (TintSettings.hideWorkBadge()) {
+            try { WorkBadge.install(this, param.getClassLoader()); }
+            catch (ReflectiveOperationException | RuntimeException | LinkageError error) {
+                log(Log.ERROR, TAG, "Work badge hide unavailable; keeping stock badge", error);
+            }
+        }
         try {
             if (TintSettings.enabled(ColorSettings.Group.FOLDERS) || TintSettings.enabled(ColorSettings.Group.EMOJI)) {
                 FolderCoverTint.install(this, param.getClassLoader());

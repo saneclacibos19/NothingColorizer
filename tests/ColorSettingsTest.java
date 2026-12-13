@@ -90,6 +90,16 @@ public final class ColorSettingsTest {
         check(!ColorSettings.from(Map.of("enabled", "false", "widget_clocks", "#ffffff")).anyWidgetEnabled(), "Master off disables all widget paths");
         try { ColorSettings.from(Map.of("widget_photo", "bad")); throw new AssertionError("Invalid widget color"); }
         catch (IllegalArgumentException expected) { }
+        check(!ColorSettings.from(Map.of()).hideWorkBadge(), "The work badge is shown by default");
+        check(ColorSettings.from(Map.of(ColorSettings.WORK_BADGE, "hide")).hideWorkBadge(), "Hide the work badge");
+        check(!ColorSettings.from(Map.of(ColorSettings.WORK_BADGE, "show")).hideWorkBadge(), "Show the work badge");
+        check(ColorSettings.from(Map.of("enabled", "false", ColorSettings.WORK_BADGE, "hide")).hideWorkBadge(),
+                "The badge is a display preference, independent of the master switch");
+        check(ColorSettings.from(Map.of("battery", "#112233")).custom(ColorSettings.Group.BATTERY),
+                "An own colour is custom");
+        check(!ColorSettings.from(Map.of("battery", "theme:primary")).custom(ColorSettings.Group.BATTERY),
+                "A theme family is not a custom colour");
+        check(!ColorSettings.from(Map.of()).custom(ColorSettings.Group.STATUS), "The live accent is not custom");
         System.out.println("ColorSettings: all checks passed");
     }
     private static void check(boolean value, String message) {

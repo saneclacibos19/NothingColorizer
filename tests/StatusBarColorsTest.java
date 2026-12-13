@@ -19,6 +19,20 @@ public final class StatusBarColorsTest {
             check(StatusBarColors.foregroundShade(color) == 0, "Keep semantic icon colors");
         }
         check(WidgetTint.apply(0x99ffffff, 0xffd3ee83) == 0x99d3ee83, "Preserve status icon opacity");
+        // A colour of our own follows the app background: same hue, bounded luminance.
+        int darkApp = StatusBarColors.legible(0x80112233, 100);
+        check((darkApp >>> 24) == 0x80, "Keep opacity when adapting");
+        check(luminance(darkApp) >= 0.45f, "Light icons stay legible on a dark app");
+        check((darkApp >> 16 & 255) < (darkApp >> 8 & 255) && (darkApp >> 8 & 255) < (darkApp & 255),
+                "Keep the hue order: red < green < blue");
+        int lightApp = StatusBarColors.legible(0xffe8e8f4, 700);
+        check(luminance(lightApp) <= 0.08f, "Dark icons stay legible on a light app");
+        check(StatusBarColors.legible(0xfff2d7c8, 100) == 0xfff2d7c8, "Already light: unchanged");
+        check(StatusBarColors.legible(0xff181a20, 700) == 0xff181a20, "Already dark: unchanged");
+        check(StatusBarColors.legible(0xffffffff, 100) == 0xffffffff
+                && StatusBarColors.legible(0xff000000, 700) == 0xff000000, "The right end of each band stays put");
+        check(luminance(StatusBarColors.legible(0xff000000, 100)) >= 0.45f, "Black on a dark app becomes legible");
+        check(luminance(StatusBarColors.legible(0xffffffff, 700)) <= 0.08f, "White on a light app becomes legible");
         for (String style : new String[]{"NT_CLOCK", "NT_DATE", "NT_BATTERY"}) {
             String name = "com.android.systemui:style/TextAppearance.QS.Status." + style;
             check(StatusBarColors.headerTextShade(name, 0xffffffff) == 100,
@@ -36,6 +50,16 @@ public final class StatusBarColorsTest {
                     "Leave text outside the shade header untouched: " + style);
         }
         System.out.println("StatusBarColors: all checks passed");
+    }
+
+    private static float luminance(int color) {
+        return 0.2126f * channel(color >> 16 & 255) + 0.7152f * channel(color >> 8 & 255)
+                + 0.0722f * channel(color & 255);
+    }
+
+    private static float channel(int value) {
+        float unit = value / 255f;
+        return unit <= 0.03928f ? unit / 12.92f : (float) Math.pow((unit + 0.055) / 1.055, 2.4);
     }
 
     private static void check(boolean condition, String message) {

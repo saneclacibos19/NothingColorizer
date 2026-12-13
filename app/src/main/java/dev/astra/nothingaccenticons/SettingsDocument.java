@@ -34,7 +34,11 @@ final class SettingsDocument {
         for (WidgetKinds.Kind kind : WidgetKinds.Kind.values()) allowed.add(kind.key);
         allowed.add(PointsColors.BRIGHTNESS);
         allowed.add(PointsColors.VISIBILITY);
+        allowed.add(ColorSettings.WORK_BADGE);
         if (!allowed.containsAll(values.keySet())) throw new IllegalArgumentException(Messages.get("settings_unknown"));
+        if (!Set.of("show", "hide").contains(values.getOrDefault(ColorSettings.WORK_BADGE, "show"))) {
+            throw new IllegalArgumentException(Messages.get("settings_work_badge"));
+        }
         if (!Set.of("true", "false").contains(values.getOrDefault("enabled", "true"))) {
             throw new IllegalArgumentException(Messages.get("settings_master"));
         }

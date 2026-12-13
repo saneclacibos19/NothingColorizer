@@ -42,6 +42,8 @@ final class QuickSettingsTint {
     // Solid icons inside these containers invert against the accent, so the container is a
     // darker tone of the accent instead of the accent itself.
     private static final Set<String> DARKER = Set.of("bluetooth_page_icon_container_open_color");
+    // The shade's own status bar row: its tone follows the light/dark theme.
+    private static final Set<String> DARKER_STATUS = Set.of("status_bar_clock_color", "qs_status_bar_icon_color");
     private static final int DARKER_PERCENT = 90;
 
     private final XposedModule module;
@@ -245,8 +247,13 @@ final class QuickSettingsTint {
             if (accent == null) return color;
             ColorSettings.Group group = surfaceGroup(name.substring(PREFIX.length()));
             if (!TintSettings.enabled(group)) return color;
+            // The shade's status bar row follows the theme, not the app behind it: the themed
+            // palette can return a light colour in both modes, so the night flag decides the tone.
+            int tone = DARKER_STATUS.contains(name.substring(PREFIX.length()))
+                    && !resources.getConfiguration().isNightModeActive()
+                    ? android.R.color.system_accent1_700 : accent;
             int tinted = WidgetTint.apply(color, shade(name.substring(PREFIX.length()),
-                    TintSettings.color(group, AccentColors.resolve(resources, accent, theme), accent)));
+                    TintSettings.adaptiveColor(group, AccentColors.resolve(resources, tone, theme), tone)));
             report(name);
             return tinted;
         } catch (Resources.NotFoundException ignored) {

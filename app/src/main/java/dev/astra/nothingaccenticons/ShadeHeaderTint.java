@@ -15,6 +15,7 @@ final class ShadeHeaderTint {
     private static final String TAG = "NothingAccentIcons";
     private final XposedModule module;
     private final Map<Integer, ColorSettings.Group> ids = new ConcurrentHashMap<>();
+    private final ThreadLocal<Boolean> applying = new ThreadLocal<>();
     private volatile boolean resolved;
 
     private ShadeHeaderTint(XposedModule module) { this.module = module; }
@@ -26,10 +27,17 @@ final class ShadeHeaderTint {
             boolean plain = method.getParameterTypes()[0] == int.class;
             if (!plain && method.getParameterTypes()[0] != ColorStateList.class) continue;
             module.hook(method).setExceptionMode(ExceptionMode.PROTECTIVE).intercept(chain -> {
+                Object result = chain.proceed();
+                // Applied after the call: a stateful list only resolves once it is set.
+                if (Boolean.TRUE.equals(tint.applying.get())) return result;
                 TextView view = (TextView) chain.getThisObject();
+                ColorStateList current = view.getTextColors();
+                if (current == null) return result;
                 int color = tint.color(view);
-                if (color == 0) return chain.proceed();
-                return chain.proceed(new Object[]{plain ? color : ColorStateList.valueOf(color)});
+                if (color == 0 || color == current.getDefaultColor()) return result;
+                tint.applying.set(true);
+                try { view.setTextColor(color); } finally { tint.applying.remove(); }
+                return result;
             });
         }
         module.log(Log.INFO, TAG, "Shade header hooks installed");
@@ -40,8 +48,12 @@ final class ShadeHeaderTint {
         ColorSettings.Group group = group(view);
         if (group == null || !TintSettings.enabled(group)) return 0;
         Resources resources = view.getResources();
-        int shade = android.R.color.system_accent1_100;
-        return TintSettings.color(group, TintSettings.accent(resources, shade, view.getContext().getTheme()), shade);
+        // The clock keeps the id in the status bar and in the shade, and the themed palette returns
+        // a light colour in both themes, so the light/dark mode decides the tone.
+        int tone = resources.getConfiguration().isNightModeActive()
+                ? android.R.color.system_accent1_100 : android.R.color.system_accent1_700;
+        return TintSettings.adaptiveColor(group,
+                TintSettings.accent(resources, tone, view.getContext().getTheme()), tone);
     }
 
     private ColorSettings.Group group(TextView view) {

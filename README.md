@@ -95,7 +95,17 @@ Tint elements            [switch]
   Active tiles · Header · Status bar · Battery · Brightness · Volume
 ── Widgets ───────────────────────────────────────
   Clocks · Weather · Photo · Calendar · Steps · Battery · Music · News · Compass · Recorder · Screen time
+Hide the work profile badge        [switch]
 ```
+
+**Hide the work profile badge** is the only switch at the bottom: it is not a colour and keeps
+working with tinting off. The launcher stops drawing the work profile badge on its apps; instant
+and cloned app badges stay.
+
+**Status bar icons follow the background.** An own colour is not used unchanged on both light and
+dark screens: the hue stays, the luminance is bounded to a legible band, like Android tones. The
+accent and theme families already arrive per background, and the status bar clock follows the
+same rule.
 
 Every row opens the same three choices:
 

@@ -38,6 +38,10 @@ final class StatusBarTint {
     private final Map<Object, Context> dualToneContexts = Collections.synchronizedMap(new WeakHashMap<>());
     private Method refreshDualTone;
     private boolean configurationRegistered;
+    /** The background SystemUI reports for the status bar: dark means the icons must be light. */
+    private static volatile boolean darkBackground = true;
+
+    static boolean darkBackground() { return darkBackground; }
 
     private StatusBarTint(XposedModule module) { this.module = module; }
 
@@ -87,11 +91,12 @@ final class StatusBarTint {
         Method applyIntensity = type.getDeclaredMethod("applyDarkIntensity", float.class);
         module.hook(applyIntensity).setExceptionMode(ExceptionMode.PROTECTIVE).intercept(chain -> {
             Dispatcher saved = dispatchers.get(chain.getThisObject());
+            darkBackground = (float) chain.getArg(0) >= 0.5f;
             if (saved != null) {
-                int lightAccent = TintSettings.color(ColorSettings.Group.STATUS,
+                int lightAccent = TintSettings.adaptiveColor(ColorSettings.Group.STATUS,
                         AccentColors.resolve(saved.context(), android.R.color.system_accent1_100),
                         android.R.color.system_accent1_100);
-                int darkAccent = TintSettings.color(ColorSettings.Group.STATUS,
+                int darkAccent = TintSettings.adaptiveColor(ColorSettings.Group.STATUS,
                         AccentColors.resolve(saved.context(), android.R.color.system_accent1_700),
                         android.R.color.system_accent1_700);
                 light.setInt(chain.getThisObject(), saved.palette().light(lightAccent));
@@ -247,7 +252,7 @@ final class StatusBarTint {
                         Context ctx = (Context) context.get(chain.getThisObject());
                         int contrast = ctx.getColor(android.R.color.system_accent1_100);
                         int stockFill = ctx.getColor(android.R.color.system_accent1_700);
-                        int customFill = TintSettings.color(ColorSettings.Group.BATTERY,
+                        int customFill = TintSettings.adaptiveColor(ColorSettings.Group.BATTERY,
                                 AccentColors.resolve(ctx, android.R.color.system_accent1_700),
                                 android.R.color.system_accent1_700);
                         if (customFill != stockFill) {
@@ -267,9 +272,9 @@ final class StatusBarTint {
 
     /** Only palette getters are replaced; SystemUI still chooses Active/Warning/Error/None. */
     private Object themedPalette(ClassLoader loader, Context ctx, Object original, Class<?> palette, Method[] getters) {
-        int light = TintSettings.color(ColorSettings.Group.BATTERY,
+        int light = TintSettings.adaptiveColor(ColorSettings.Group.BATTERY,
                 AccentColors.resolve(ctx, android.R.color.system_accent1_100), android.R.color.system_accent1_100);
-        int dark = TintSettings.color(ColorSettings.Group.BATTERY,
+        int dark = TintSettings.adaptiveColor(ColorSettings.Group.BATTERY,
                 AccentColors.resolve(ctx, android.R.color.system_accent1_700), android.R.color.system_accent1_700);
         Map<String, Integer> colors = new HashMap<>();
         for (Method getter : getters) {
@@ -301,7 +306,8 @@ final class StatusBarTint {
         int shade = StatusBarColors.foregroundShade(original);
         if (shade == 0) return original;
         int resource = shade == 100 ? android.R.color.system_accent1_100 : android.R.color.system_accent1_700;
-        return WidgetTint.apply(original, TintSettings.color(group, AccentColors.resolve(context, resource), resource));
+        return WidgetTint.apply(original,
+                TintSettings.adaptiveColor(group, AccentColors.resolve(context, resource), resource));
     }
 
     private static Field field(Class<?> type, String name) throws NoSuchFieldException {
