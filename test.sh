@@ -24,6 +24,7 @@ mkdir -p build/tests
     app/src/main/java/dev/astra/nothingaccenticons/WidgetKinds.java tests/WidgetKindsTest.java \
     app/src/main/java/dev/astra/nothingaccenticons/PointsColors.java tests/PointsColorsTest.java \
     app/src/main/java/dev/astra/nothingaccenticons/ApplyTargets.java app/src/main/java/dev/astra/nothingaccenticons/ApplyToken.java tests/ApplyTargetsTest.java \
+    app/src/main/java/dev/astra/nothingaccenticons/UpdateVersion.java tests/UpdateVersionTest.java \
     tests/ForegroundTintTest.java tests/ColorResourceTest.java tests/WidgetTintTest.java tests/StatusBarColorsTest.java tests/VolumeColorsTest.java tests/LastColorValueTest.java tests/DrawMethodLookupTest.java
 "$JAVA_HOME/bin/java" -cp build/tests dev.astra.nothingaccenticons.ForegroundTintTest
 "$JAVA_HOME/bin/java" -cp build/tests dev.astra.nothingaccenticons.ColorResourceTest
@@ -42,6 +43,7 @@ mkdir -p build/tests
 "$JAVA_HOME/bin/java" -cp build/tests dev.astra.nothingaccenticons.ColorPresetTest
 "$JAVA_HOME/bin/java" -cp build/tests dev.astra.nothingaccenticons.WidgetKindsTest
 "$JAVA_HOME/bin/java" -cp build/tests dev.astra.nothingaccenticons.ApplyTargetsTest
+"$JAVA_HOME/bin/java" -cp build/tests dev.astra.nothingaccenticons.UpdateVersionTest
 "$JAVA_HOME/bin/java" -cp build/tests dev.astra.nothingaccenticons.PointsColorsTest
 "$JAVA_HOME/bin/java" -cp build/tests dev.astra.nothingaccenticons.ThemeProbeCommandTest
 "$JAVA_HOME/bin/java" -cp build/tests dev.astra.nothingaccenticons.PaletteProbeRequestTest

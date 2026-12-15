@@ -1,0 +1,22 @@
+name: Publish 0.9.1
+on:
+  push:
+    tags: ['v0.9.1']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.9.1 \
+            --title "0.9.1 — auto-update, adaptive status bar, work badge" \
+            --notes-file releases/NothingColorizer-0.9.1-release-notes.md \
+            releases/NothingColorizer-0.9.1.apk \
+            releases/NothingColorizer-0.9.1-debug.apk \
+            releases/NothingColorizer-0.9.1.SHA256SUMS

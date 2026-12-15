@@ -124,8 +124,10 @@ everything, then fine-tune" switch.
 name, and loads it into the draft. **Create a collection** opens the same screen with
 **Save collection** at the bottom, asks for a name and stores the current settings; a
 long-press puts a small ✕ on every card's corner and deletes after confirmation. The gear in the
-top-right corner keeps a draft reset and a backup export/import: one file with the
-current element settings and every collection.
+top-right corner keeps a draft reset, a backup export/import (one file with the current
+element settings and every collection) and **Check for updates**. The app also checks
+GitHub Releases on launch and updates itself: silently via root when available, otherwise
+through the system package installer.
 
 Press **Save and apply**. The app writes the snapshot and signals only the affected
 process, which restarts itself with the new settings.

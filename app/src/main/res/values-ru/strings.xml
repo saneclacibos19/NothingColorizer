@@ -78,6 +78,17 @@
     <string name="settings_title">Настройки</string>
     <string name="settings_export">Экспорт</string>
     <string name="settings_import">Импорт</string>
+    <string name="settings_update">Проверить обновление</string>
+    <string name="settings_update_hint">Проверяет GitHub Releases и обновляет приложение: через root тихо, иначе откроется системный установщик.</string>
+    <string name="update_none">Обновлений нет.</string>
+    <string name="update_downloading">Скачивание обновления %1$s…</string>
+    <string name="update_installing">Установка обновления %1$s…</string>
+    <string name="update_installed">Обновление установлено: %1$s</string>
+    <string name="update_install_failed">Не удалось установить обновление: %1$s</string>
+    <string name="update_failed">Не удалось проверить обновление: %1$s</string>
+    <string name="update_no_apk">В последнем релизе нет APK</string>
+    <string name="update_timeout">Установщик не завершился вовремя</string>
+    <string name="update_permission">Разрешите установку приложений для Nothing Colorizer и вернитесь в приложение</string>
     <string name="settings_reset">Сбросить настройки элементов</string>
     <string name="settings_reset_confirm">Вернуть всем элементам акцент Iconify и сбросить точечную шкалу?</string>
     <string name="draft_reset">Черновик сброшен. Нажмите «Сохранить и применить».</string>

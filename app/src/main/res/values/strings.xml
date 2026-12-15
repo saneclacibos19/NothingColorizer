@@ -78,6 +78,17 @@
     <string name="settings_title">Settings</string>
     <string name="settings_export">Export</string>
     <string name="settings_import">Import</string>
+    <string name="settings_update">Check for updates</string>
+    <string name="settings_update_hint">Checks GitHub Releases and updates itself; root installs silently, otherwise the system installer opens.</string>
+    <string name="update_none">No updates available.</string>
+    <string name="update_downloading">Downloading update %1$s…</string>
+    <string name="update_installing">Installing update %1$s…</string>
+    <string name="update_installed">Update installed: %1$s</string>
+    <string name="update_install_failed">Update install failed: %1$s</string>
+    <string name="update_failed">Update check failed: %1$s</string>
+    <string name="update_no_apk">The latest release has no APK</string>
+    <string name="update_timeout">The installer did not finish in time</string>
+    <string name="update_permission">Allow installing apps for Nothing Colorizer and return to the app</string>
     <string name="settings_reset">Reset element settings</string>
     <string name="settings_reset_confirm">Restore the Iconify accent for every element and reset the dot scale?</string>
     <string name="draft_reset">Draft reset. Press “Save and apply”.</string>

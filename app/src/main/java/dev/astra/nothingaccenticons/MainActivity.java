@@ -94,6 +94,7 @@ public final class MainActivity extends Activity {
                 () -> { if (creating) cancelCollection(); else finish(); });
         app.listener = connectionChanged;
         render();
+        UpdateChecker.autoCheck(this);
     }
 
     /** Three actions on cards: collections are created and loaded on the Elements screen. */
@@ -115,6 +116,8 @@ public final class MainActivity extends Activity {
                 () -> pickDocument(EXPORT_BACKUP, "nothing-colorizer-backup.json")));
         panel.addView(card(getString(R.string.settings_import), getString(R.string.settings_import_hint),
                 () -> pickDocument(IMPORT_BACKUP, null)));
+        panel.addView(card(getString(R.string.settings_update), getString(R.string.settings_update_hint),
+                () -> UpdateChecker.check(this, true)));
         new AlertDialog.Builder(this).setTitle(R.string.settings_title).setView(panel)
                 .setNegativeButton(R.string.close, null).show();
     }
@@ -591,7 +594,7 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void message(String text) { app.result = text; updateStatus(); }
+    void message(String text) { app.result = text; updateStatus(); }
     private TextView label(String text, boolean heading) {
         TextView view = UiKit.label(this, text, heading); content.addView(view); return view;
     }
