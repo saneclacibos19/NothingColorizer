@@ -1,0 +1,23 @@
+name: Publish 0.9.2
+on:
+  push:
+    tags: ['v0.9.2']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd releases && sha256sum -c NothingColorizer-0.9.2.SHA256SUMS)
+          gh release create v0.9.2 \
+            --title "0.9.2 — safer APK updates" \
+            --notes-file releases/NothingColorizer-0.9.2-release-notes.md \
+            releases/NothingColorizer-0.9.2.apk \
+            releases/NothingColorizer-0.9.2-debug.apk \
+            releases/NothingColorizer-0.9.2.SHA256SUMS

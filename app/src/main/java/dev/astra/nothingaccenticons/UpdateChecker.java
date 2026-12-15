@@ -3,6 +3,7 @@ package dev.astra.nothingaccenticons;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.provider.Settings;
 import java.io.ByteArrayOutputStream;
@@ -10,11 +11,13 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.util.Locale;
+import java.nio.file.StandardCopyOption;
+import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.json.JSONArray;
@@ -36,22 +39,38 @@ final class UpdateChecker {
         if (!running.compareAndSet(false, true)) return;
         Context context = activity.getApplicationContext();
         new Thread(() -> {
+            boolean reportErrors = manual;
             try {
-                String current = versionName(context);
-                JSONObject release = new JSONObject(new String(fetch(RELEASE, API_LIMIT), StandardCharsets.UTF_8));
+                PackageManager pm = context.getPackageManager();
+                PackageInfo current = pm.getPackageInfo(context.getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
+                ByteArrayOutputStream json = new ByteArrayOutputStream();
+                fetch(RELEASE, API_LIMIT, json);
+                JSONObject release = new JSONObject(json.toString(StandardCharsets.UTF_8));
                 String tag = release.optString("tag_name").trim();
-                if (tag.isEmpty() || UpdateVersion.compare(tag, current) <= 0) {
+                if (UpdateVersion.compare(tag, current.versionName) <= 0) {
                     if (manual) status(activity, activity.getString(R.string.update_none));
                     return;
                 }
-                String url = apkUrl(release);
+                String url = apkUrl(release, tag);
                 if (url == null) throw new IOException(activity.getString(R.string.update_no_apk));
+                reportErrors = true;
                 status(activity, activity.getString(R.string.update_downloading, tag));
                 File dir = new File(context.getCacheDir(), "updates");
                 if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("No cache directory");
                 File apk = new File(dir, "update.apk");
-                byte[] bytes = fetch(url, APK_LIMIT);
-                try (FileOutputStream out = new FileOutputStream(apk)) { out.write(bytes); }
+                File pending = new File(dir, "pending.apk");
+                try {
+                    try (FileOutputStream out = new FileOutputStream(pending)) { fetch(url, APK_LIMIT, out); }
+                    PackageInfo next = pm.getPackageArchiveInfo(pending.getPath(), PackageManager.GET_SIGNING_CERTIFICATES);
+                    if (next == null || !current.packageName.equals(next.packageName)
+                            || next.signingInfo == null || current.signingInfo == null
+                            || !Arrays.equals(current.signingInfo.getApkContentsSigners(), next.signingInfo.getApkContentsSigners())
+                            || next.getLongVersionCode() <= current.getLongVersionCode()
+                            || !UpdateVersion.matches(tag, next.versionName)) {
+                        throw new IOException("Invalid update APK");
+                    }
+                    Files.move(pending.toPath(), apk.toPath(), StandardCopyOption.ATOMIC_MOVE);
+                } finally { Files.deleteIfExists(pending.toPath()); }
                 if (!rootAvailable()) {
                     installWithSystem(activity);
                     return;
@@ -61,17 +80,13 @@ final class UpdateChecker {
                 if (error == null) status(activity, activity.getString(R.string.update_installed, tag));
                 else status(activity, activity.getString(R.string.update_install_failed, error));
             } catch (Exception error) {
-                if (manual) status(activity, activity.getString(R.string.update_failed, String.valueOf(error.getMessage())));
+                if (reportErrors) status(activity, activity.getString(R.string.update_failed, String.valueOf(error.getMessage())));
             } finally { running.set(false); }
         }, "github-update").start();
     }
 
-    private static String versionName(Context context) throws Exception {
-        PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
-        return info.versionName;
-    }
-
-    private static String apkUrl(JSONObject release) {
+    private static String apkUrl(JSONObject release, String tag) {
+        String expected = "NothingColorizer-" + tag.replaceFirst("^v", "") + ".apk";
         JSONArray assets = release.optJSONArray("assets");
         if (assets == null) return null;
         for (int i = 0; i < assets.length(); i++) {
@@ -79,13 +94,13 @@ final class UpdateChecker {
             if (asset == null) continue;
             String name = asset.optString("name");
             String url = asset.optString("browser_download_url");
-            if (name.endsWith(".apk") && !name.toLowerCase(Locale.ROOT).contains("debug")
+            if (expected.equals(name)
                     && url.startsWith("https://")) return url;
         }
         return null;
     }
 
-    private static byte[] fetch(String address, int limit) throws IOException {
+    private static void fetch(String address, int limit, OutputStream out) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
         connection.setConnectTimeout(10000);
         connection.setReadTimeout(30000);
@@ -94,7 +109,6 @@ final class UpdateChecker {
         try {
             int code = connection.getResponseCode();
             if (code != HttpURLConnection.HTTP_OK) throw new IOException("HTTP " + code);
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
             try (InputStream in = connection.getInputStream()) {
                 byte[] buffer = new byte[16384];
                 int read, total = 0;
@@ -104,7 +118,6 @@ final class UpdateChecker {
                     out.write(buffer, 0, read);
                 }
             }
-            return out.toByteArray();
         } finally { connection.disconnect(); }
     }
 
@@ -121,12 +134,8 @@ final class UpdateChecker {
     private static String rootInstall(Context context, File apk) throws Exception {
         File output = File.createTempFile("update-", ".txt", context.getCacheDir());
         try {
-            String remote = "/data/local/tmp/nothing-colorizer-update.apk";
-            String command = "cp " + quote(apk.getAbsolutePath()) + " " + remote
-                    + " && chmod 644 " + remote + " && pm install -r " + remote
-                    + "; rc=$?; rm -f " + remote + "; exit $rc";
-            Process process = new ProcessBuilder("su", "-c", command)
-                    .redirectErrorStream(true).redirectOutput(output).start();
+            Process process = new ProcessBuilder("su", "-c", "pm install -r -S " + apk.length() + " -")
+                    .redirectInput(apk).redirectErrorStream(true).redirectOutput(output).start();
             if (!process.waitFor(120, TimeUnit.SECONDS)) {
                 process.destroyForcibly();
                 return context.getString(R.string.update_timeout);
@@ -136,8 +145,6 @@ final class UpdateChecker {
             return text.isEmpty() ? "pm install exited " + process.exitValue() : text;
         } finally { Files.deleteIfExists(output.toPath()); }
     }
-
-    private static String quote(String value) { return "'" + value.replace("'", "'\\''") + "'"; }
 
     private static void installWithSystem(MainActivity activity) {
         activity.runOnUiThread(() -> {

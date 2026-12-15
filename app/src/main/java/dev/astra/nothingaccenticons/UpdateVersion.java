@@ -9,7 +9,6 @@ final class UpdateVersion {
 
     static int compare(String left, String right) {
         List<Integer> a = numbers(left), b = numbers(right);
-        if (a.isEmpty() || b.isEmpty()) throw new IllegalArgumentException("No version number");
         for (int i = 0; i < Math.max(a.size(), b.size()); i++) {
             int x = i < a.size() ? a.get(i) : 0;
             int y = i < b.size() ? b.get(i) : 0;
@@ -18,13 +17,14 @@ final class UpdateVersion {
         return 0;
     }
 
+    static boolean matches(String tag, String version) {
+        return tag.replaceFirst("^v", "").equals(version);
+    }
+
     private static List<Integer> numbers(String version) {
+        if (!version.matches("v?[0-9]+(\\.[0-9]+)*")) throw new IllegalArgumentException("Invalid version");
         List<Integer> result = new ArrayList<>();
-        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("\\d+").matcher(version);
-        while (matcher.find()) {
-            try { result.add(Integer.parseInt(matcher.group())); }
-            catch (NumberFormatException error) { result.clear(); return result; }
-        }
+        for (String part : version.replaceFirst("^v", "").split("\\.")) result.add(Integer.parseInt(part));
         return result;
     }
 }

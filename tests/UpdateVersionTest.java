@@ -7,8 +7,12 @@ final class UpdateVersionTest {
         check(UpdateVersion.compare("0.9.0", "v0.9.0") == 0, "v prefix ignored");
         check(UpdateVersion.compare("0.9.0", "0.9") == 0, "missing trailing part is zero");
         check(UpdateVersion.compare("1.0.0", "0.9.9") > 0, "major wins");
-        try { UpdateVersion.compare("nightly", "0.9.0"); throw new AssertionError("expected rejection"); }
-        catch (IllegalArgumentException expected) { }
+        check(UpdateVersion.matches("v0.9.2", "0.9.2"), "matching APK");
+        check(!UpdateVersion.matches("v0.9.2", "0.9.1"), "stale APK");
+        for (String tag : new String[]{"nightly", "nightly42", "v1.0-rc1", "1..2", "v99999999999"}) {
+            try { UpdateVersion.compare(tag, "0.9.0"); throw new AssertionError(tag); }
+            catch (IllegalArgumentException expected) { }
+        }
         System.out.println("UpdateVersionTest OK");
     }
 
