@@ -33,7 +33,7 @@
     <string name="master_switch">Окрашивать элементы</string>
     <string name="section_global">Общая окраска</string>
     <string name="row_global">Все элементы сразу</string>
-    <string name="hint_global">Один цвет и насыщенность для всех элементов, у которых не выбран свой.</string>
+    <string name="hint_global">Один цвет и насыщенность для всех элементов. Отдельные строки можно настроить после этого.</string>
     <string name="section_lockscreen">Экран блокировки</string>
     <string name="section_home">Рабочий стол</string>
     <string name="section_shade">Шторка уведомлений</string>

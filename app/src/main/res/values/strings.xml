@@ -33,7 +33,7 @@
     <string name="master_switch">Repaint elements</string>
     <string name="section_global">Global colour</string>
     <string name="row_global">All elements at once</string>
-    <string name="hint_global">One colour and saturation for every element that has no colour of its own.</string>
+    <string name="hint_global">One colour and saturation for every element. Individual rows can be fine-tuned afterwards.</string>
     <string name="section_lockscreen">Lockscreen</string>
     <string name="section_home">Home screen</string>
     <string name="section_shade">Notification shade</string>

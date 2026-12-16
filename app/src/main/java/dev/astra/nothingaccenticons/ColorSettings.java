@@ -52,6 +52,17 @@ final class ColorSettings {
     private int pointsBrightness, pointsVisibility;
     private boolean hideWorkBadge;
 
+    /**
+     * Draft mutation: "All elements at once" repaints every element, so per-element choices
+     * (groups, widget kinds and the legacy shared widget key) are dropped and follow it again.
+     */
+    static void setGlobal(Map<String, String> values, String mode) {
+        values.put("global", mode);
+        for (Group group : Group.values()) values.remove(group.key);
+        for (WidgetKinds.Kind kind : WidgetKinds.Kind.values()) values.remove(kind.key);
+        values.remove("widgets");
+    }
+
     static ColorSettings from(Map<String, String> values) {
         ColorSettings result = new ColorSettings();
         result.pointsBrightness = PointsColors.brightness(values);

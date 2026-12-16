@@ -19,6 +19,28 @@ public final class ColorSettingsTest {
             check(defaults.color(group, 0xff123456) == 0xff123456, "Follow live palette");
         }
         // The "Все элементы сразу" panel: one colour for every element that follows the global mode.
+        java.util.Map<String, String> globalDraft = new java.util.HashMap<>(Map.of(
+                "global", "theme:primary", "status", "theme:secondary", "header", "theme:secondary",
+                "battery", "#abcdef", "icons", "stock", "widget_clocks", "theme:tertiary",
+                "widgets", "#445566", "work_badge", "hide"));
+        ColorSettings.setGlobal(globalDraft, "theme:tertiary");
+        for (ColorSettings.Group group : ColorSettings.Group.values()) {
+            check(!globalDraft.containsKey(group.key), "Global selection drops element override: " + group.key);
+        }
+        for (WidgetKinds.Kind kind : WidgetKinds.Kind.values()) {
+            check(!globalDraft.containsKey(kind.key), "Global selection drops widget override: " + kind);
+        }
+        check(!globalDraft.containsKey("widgets"), "Global selection drops legacy widget override");
+        check("hide".equals(globalDraft.get(ColorSettings.WORK_BADGE)), "Keep the work badge preference");
+        ColorSettings globalApplied = ColorSettings.from(globalDraft);
+        for (ColorSettings.Group group : ColorSettings.Group.values()) {
+            check(globalApplied.role(group) == ColorSettings.ThemeRole.TERTIARY,
+                    "Global role reaches every element after selection: " + group);
+        }
+        for (WidgetKinds.Kind kind : WidgetKinds.Kind.values()) {
+            check(globalApplied.widgetRole(kind) == ColorSettings.ThemeRole.TERTIARY,
+                    "Global role reaches every widget after selection: " + kind);
+        }
         ColorSettings shared = ColorSettings.from(Map.of("global", "#ffdcc5"));
         for (ColorSettings.Group group : ColorSettings.Group.values()) {
             check(shared.color(group, 0xff00ff00) == 0xffffdcc5, "Global colour reaches every element: " + group);

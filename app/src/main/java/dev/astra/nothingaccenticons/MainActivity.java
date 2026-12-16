@@ -529,14 +529,20 @@ public final class MainActivity extends Activity {
             Button row = UiKit.button(this, modeName(mode), false);
             UiKit.swatch(row, displayColor(mode));
             UiKit.tab(row, mode.equals(current));
-            row.setOnClickListener(chosen -> { draft.put(key, mode); dialog.dismiss(); render(); });
+            row.setOnClickListener(chosen -> {
+                if (GLOBAL.equals(key)) ColorSettings.setGlobal(draft, mode);
+                else draft.put(key, mode);
+                dialog.dismiss(); render();
+            });
             panel.addView(row);
         }
         dialog.show();
     }
 
     void setDraftColor(String key, int color) {
-        draft.put(key, String.format(java.util.Locale.ROOT, "#%06x", color & 0xffffff));
+        String mode = String.format(java.util.Locale.ROOT, "#%06x", color & 0xffffff);
+        if (GLOBAL.equals(key)) ColorSettings.setGlobal(draft, mode);
+        else draft.put(key, mode);
         render();
     }
 

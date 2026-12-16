@@ -115,10 +115,9 @@ Every row opens the same three choices:
 - **Own colour** — HSV and HEX editor with a saturation slider, stored as `#rrggbb`;
 - **Do not repaint** — keep the stock colour.
 
-**All elements at once** is a shortcut: one colour and one saturation for everything that
-still follows the global mode; a theme family chosen there reaches every row that has no
-colour of its own. Rows with their own colour keep it, so the panel works as a "repaint
-everything, then fine-tune" switch.
+**All elements at once** repaints every element: picking a colour there resets per-element
+choices and applies the colour to groups and widgets alike. After that, individual rows can
+be given their own colour again.
 
 **Collections** sit above the global colour: each card shows the collection's colour and
 name, and loads it into the draft. **Create a collection** opens the same screen with
